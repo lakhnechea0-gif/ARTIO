@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ARTIO منصة للبحث الأكاديمي واكتشاف المراجع في السينما والتصوير والفنون والتصميم.">
+<title>ARTIO | منصة البحث والتحليل البصري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f2ece0;--panel:#fbf8f1;--panel2:#ebe3d1;--line:#d3c7ae;--text:#1f2a2c;--muted:#686453;--accent:#c4452b;--accent-d:#a03520;--onaccent:#fff8ee;--teal:#1d5c58;--mark:#f1c94a;--ink:#1f2a2c;--onink:#f2ece0;--shadow:5px 5px 0 #1f2a2c;--fb:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;--fh:'Amiri','Noto Naskh Arabic',Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#192120;--panel:#222c29;--panel2:#2b3733;--line:#3b4944;--text:#ece6d8;--muted:#a9a592;--accent:#e8694c;--accent-d:#f28b70;--onaccent:#1b1410;--teal:#78bdb3;--mark:#7c6420;--ink:#ece6d8;--onink:#192120;--shadow:5px 5px 0 #0c1110}}
+:root[data-theme=night]{--bg:#192120;--panel:#222c29;--panel2:#2b3733;--line:#3b4944;--text:#ece6d8;--muted:#a9a592;--accent:#e8694c;--accent-d:#f28b70;--onaccent:#1b1410;--teal:#78bdb3;--mark:#7c6420;--ink:#ece6d8;--onink:#192120;--shadow:5px 5px 0 #0c1110}
+:root[data-theme=sage]{--bg:#e5ebdf;--panel:#f4f7ef;--panel2:#d8e1ce;--line:#bac6ab;--text:#1f2b24;--muted:#58634f;--accent:#b5502f;--accent-d:#9a3f22;--teal:#2c5a49;--mark:#e8d06b;--ink:#1f2b24;--onink:#e5ebdf;--shadow:5px 5px 0 #1f2b24}
+:root[data-theme=mist]{--bg:#e3e9ef;--panel:#f4f6f9;--panel2:#d5dde7;--line:#b6c3d1;--text:#1d2733;--muted:#586474;--accent:#c24a2e;--accent-d:#a23a22;--teal:#2a5a78;--mark:#f0cf5a;--ink:#1d2733;--onink:#e3e9ef;--shadow:5px 5px 0 #1d2733}
+.themes{display:flex;gap:8px;align-items:center}
+.themes button{width:26px;height:26px;padding:0;border-radius:50%;border:2px solid var(--ink);box-shadow:none}
+.themes button[data-t=paper]{background:#f2ece0}.themes button[data-t=sage]{background:#d8e1ce}.themes button[data-t=mist]{background:#d5dde7}.themes button[data-t=night]{background:#192120}
+.themes button.on{outline:3px solid var(--accent);outline-offset:2px}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--fb);font-size:17px;line-height:1.9}
+a{color:var(--accent-d);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{width:min(1060px,92%);margin:auto}
+header{padding:18px 0;border-bottom:2px solid var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:44px;height:44px;background:var(--accent);color:var(--onaccent);border-radius:4px 14px 4px 14px;display:grid;place-items:center;font:700 26px Georgia,serif;transform:rotate(-4deg)}
+.brand strong{font:700 26px Georgia,'Times New Roman',serif;letter-spacing:3px;color:var(--ink)}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}nav a{color:var(--text);text-decoration:none;border-bottom:2px solid transparent}nav a:hover{border-color:var(--accent);color:var(--text)}
+.hero{padding:54px 0 26px;max-width:760px}
+.eyebrow{display:inline-block;color:var(--teal);font-size:15px;font-weight:600;border-bottom:2px dashed var(--teal);padding-bottom:2px}
+h1{font:700 clamp(38px,6.4vw,64px)/1.3 var(--fh);margin:16px 0 10px;color:var(--ink)}
+h1 span{background:linear-gradient(transparent 60%,var(--mark) 60%);padding:0 6px}
+.hero p{color:var(--muted);margin:10px 0 0;max-width:640px}
+.panel{background:var(--panel);border:2px solid var(--ink);border-radius:6px;padding:26px}
+.search-panel{margin:0 0 30px;box-shadow:var(--shadow)}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input,select{width:100%;background:var(--bg);color:var(--text);border:1.5px solid var(--ink);border-radius:4px;padding:12px 14px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 30%,transparent)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.mode{background:transparent;border:1.5px solid var(--ink);color:var(--text);padding:6px 16px;border-radius:4px;font-size:15px;font-weight:500}
+.mode:hover{background:var(--panel2)}
+.mode.active{background:var(--ink);color:var(--onink)}
+.mode-hint{font-size:14px;color:var(--muted);margin:-4px 2px 14px}
+.searchline{display:grid;grid-template-columns:1fr auto;gap:10px}
+.filters{margin-top:16px}
+button{border:0;border-radius:4px;padding:12px 24px;font:inherit;font-weight:600;cursor:pointer;transition:transform .12s}
+.primary{background:var(--accent);color:var(--onaccent);box-shadow:3px 3px 0 var(--ink)}
+.primary:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.ghost{background:transparent;border:1.5px solid var(--teal);color:var(--teal);padding:6px 14px;font-size:14px}
+.ghost:hover{background:var(--teal);color:var(--bg)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.detected{margin-top:8px;font-size:14px;color:var(--teal);min-height:22px}
+.note{font-size:13px;color:var(--muted);margin:8px 2px 0}
+.muted{color:var(--muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.section-head h2{margin:0;font:700 30px var(--fh)}.status{color:var(--muted);font-size:14px}
+.export{display:flex;gap:8px;margin-inline-start:auto}
+.results{display:grid;gap:16px;margin-bottom:40px}
+.sub{margin:6px 0 0;color:var(--teal);font:700 24px var(--fh)}
+.result{background:var(--panel);border:1.5px solid var(--line);border-inline-start:5px solid var(--teal);border-radius:4px;padding:18px 20px}
+.result:hover{border-color:var(--ink);border-inline-start-color:var(--accent)}
+.result h3{font:700 21px/1.6 var(--fh);margin:0 0 6px;color:var(--ink)}
+.meta{font-size:14px;color:var(--muted);display:flex;gap:4px 18px;flex-wrap:wrap}
+.abstract{font-size:15.5px;margin:12px 0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;color:var(--teal);border:1px solid var(--teal);padding:0 9px;border-radius:3px}
+.tert{color:var(--accent-d);border-color:var(--accent-d)}
+.result-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.empty{padding:26px;text-align:center;border:2px dashed var(--line);border-radius:6px;color:var(--muted)}
+.ai{background:var(--panel);border:2px solid var(--ink);border-radius:6px;padding:24px;box-shadow:var(--shadow)}
+.ai-badge{display:inline-block;font-size:13px;font-weight:600;color:var(--onink);background:var(--ink);padding:0 12px;border-radius:3px;margin-bottom:10px}
+.turn-q{color:var(--accent-d);font:700 20px var(--fh);margin:18px 0 6px}.turn-q:first-of-type{margin-top:4px}
+.answer{font-size:16.5px}
+.answer h3,.answer h4{color:var(--teal);font:700 22px var(--fh);margin:20px 0 4px}
+.answer p{margin:6px 0}.answer ul,.answer ol{margin:6px 0;padding-inline-start:24px}.answer li{margin:4px 0}
+.answer b{color:var(--ink)}
+.srcs,.fns{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.srcs ol,.fns ol{margin:6px 0 0;padding-inline-start:26px}.srcs li,.fns li{margin:3px 0;word-break:break-word}
+.followup{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:18px}
+.ai-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ai-warn{font-size:13px;color:var(--muted);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.thinking{color:var(--muted);padding:6px 0}
+.dots::after{content:"";animation:d 1.2s steps(4,end) infinite}
+@keyframes d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.num{display:inline-block;min-width:26px;text-align:center;background:var(--accent);color:var(--onaccent);border-radius:3px;font:600 13px var(--fb);margin-inline-end:8px;padding:0 6px;vertical-align:2px}
+sup a{font-weight:700;padding:0 1px}
+.cite{margin-top:10px;font-size:13px;color:var(--muted);border-inline-start:3px solid var(--line);padding:6px 10px;word-break:break-word}
+footer{border-top:2px solid var(--ink);padding:24px 0 34px;color:var(--muted);font-size:13px}
+.upbox{margin:0 0 12px}
+.drop{border:2px dashed var(--ink);border-radius:6px;padding:22px 14px;text-align:center;cursor:pointer;background:var(--bg)}
+.drop:hover,.drop.over{background:var(--panel2);border-color:var(--accent)}
+.drop small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.attlist{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.att{position:relative;width:96px;border:1.5px solid var(--ink);border-radius:4px;background:var(--panel);overflow:hidden;font-size:12px;color:var(--muted)}
+.att .th{height:70px;display:grid;place-items:center;font:700 15px var(--fb);color:var(--teal);background:var(--panel2) center/cover no-repeat}
+.att .nm{padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.att button{position:absolute;top:3px;inset-inline-end:3px;width:22px;height:22px;padding:0;border-radius:50%;background:var(--ink);color:var(--onink);font-size:14px;line-height:22px}
+.upmsg{font-size:13px;color:var(--accent-d);margin-top:6px;min-height:16px}
+.opt{margin:0 0 10px;border:1.5px solid var(--line);border-radius:4px;padding:0 14px;background:var(--bg)}
+.opt summary{cursor:pointer;padding:10px 0;font-size:15px;font-weight:500;list-style:none}
+.opt summary::-webkit-details-marker{display:none}
+.opt summary::before{content:"+ ";color:var(--accent-d);font-weight:700}
+.opt[open] summary::before{content:"− "}
+.opt summary em{color:var(--muted);font-size:13px;font-style:normal}
+.opt[open]{padding-bottom:12px;border-color:var(--ink)}
+.verbox .ghost{padding:12px 22px;font-size:15px}
+.verd{display:inline-block;padding:2px 14px;border-radius:3px;font-weight:700;font-size:15px;margin:6px 0}
+.v-ok{background:#2d6a3f;color:#f1fff3}.v-part{background:#f1c94a;color:#2b2105}.v-bad{background:#a82f2f;color:#fff2f0}.v-unk{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.vn{margin:8px 0 0;padding-inline-start:20px;color:var(--accent-d);font-size:14px}
+.tries{font-size:13px;color:var(--teal);margin:6px 2px 0;font-weight:600}
+.pay{background:var(--panel);border:2px solid var(--accent);border-radius:6px;padding:22px;margin-top:18px;box-shadow:var(--shadow)}
+.pay h3{font:700 26px var(--fh);margin:0 0 6px;color:var(--accent-d)}
+.pay ol{padding-inline-start:22px;margin:8px 0}.pay li{margin:5px 0}
+.pay .rip{display:inline-block;direction:ltr;font:600 15px monospace;background:var(--panel2);padding:0 10px;border-radius:3px;user-select:all}
+.pay .code{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:12px}
+.pay-msg{font-size:14px;margin-top:6px;min-height:20px;color:var(--accent-d)}
+@media(max-width:700px){.pay .code{grid-template-columns:1fr}}
+.kind{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:8px 12px;border:1.5px dashed var(--teal);border-radius:4px;font-size:15px;color:var(--teal);font-weight:600}
+.kb{background:transparent;border:1.5px solid var(--teal);color:var(--teal);padding:2px 18px;border-radius:3px;font-size:15px}
+.kb.on{background:var(--teal);color:var(--bg)}
+@media(max-width:700px){.searchline,.followup{grid-template-columns:1fr}.hero{padding-top:36px}.panel,.ai{padding:18px}nav{gap:14px}body{font-size:16px}}
+.langs{display:flex;gap:6px;align-items:center}.langs button{padding:3px 10px;border:1.5px solid var(--ink);background:transparent;color:var(--text);font-size:13px;line-height:1.6;border-radius:4px;box-shadow:none}.langs button:hover{background:var(--panel2)}.langs button.on{background:var(--ink);color:var(--onink)}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><div class="mark">A</div><div><strong>ARTIO</strong></div></div>
+ <nav><a href="#search" data-i="nav_search">البحث</a><a href="#about" data-i="nav_about">حول ARTIO</a></nav>
+ <div class="langs" id="langs" role="group" aria-label="اللغة" data-ia="lang_lbl"><button type="button" data-l="ar" lang="ar">العربية</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="fr" lang="fr">Français</button></div>
+ <div class="themes" id="themes" role="group" aria-label="لون الخلفية" data-ia="theme"><button data-t="paper" title="ورقي" aria-label="ورقي"></button><button data-t="sage" title="أخضر هادئ" aria-label="أخضر هادئ"></button><button data-t="mist" title="رمادي مزرق" aria-label="رمادي مزرق"></button><button data-t="night" title="ليلي" aria-label="ليلي"></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="eyebrow" data-i="eyebrow">من المعلومة إلى الدليل، ومن الصورة إلى المعنى</div>
+ <h1 data-ih="h1">ابحث عمّا <span>تحتاج</span></h1>
+ <p data-i="hero_p">مراجع أكاديمية، معلومات مفصّلة، مصطلحات، تحليل بصري، وخطط بحث. اختر نوعاً واحداً أو عدة أنواع معاً، والإجابة تظهر هنا داخل الموقع.</p>
+</section>
+
+<section id="search" class="panel search-panel">
+ <label data-ih="what">ماذا تريد؟ <span class="muted" style="font-size:12px">(يمكنك اختيار أكثر من نوع)</span></label>
+ <div class="modes" id="modes">
+  <button class="mode active" data-mode="refs" data-i="m_refs">مراجع أكاديمية</button>
+  <button class="mode" data-mode="info" data-i="m_info">معلومة</button>
+  <button class="mode" data-mode="term" data-i="m_term">مصطلح</button>
+  <button class="mode" data-mode="visual" data-i="m_visual">تحليل لوحة</button>
+  <button class="mode" data-mode="plan" data-i="m_plan">خطة بحث</button>
+  <button class="mode" data-mode="film" data-i="m_film">فيلم</button>
+  <button class="mode" data-mode="crit" data-i="m_crit">تحليل ونقد فيلم</button>
+ </div>
+ <div class="kind" id="critKind" style="display:none" role="group" aria-label="نوع الطلب" data-ia="ck_aria"><span data-i="ck_q">ماذا تريد للفيلم؟</span><button class="kb on" data-k="تحليل" data-i="ck_ana">تحليل</button><button class="kb" data-k="نقد" data-i="ck_crit">نقد</button></div>
+ <p class="mode-hint" id="hint"></p>
+ <label for="query" id="qlabel">موضوع البحث</label>
+ <div class="searchline"><input id="query" type="search" autocomplete="off"><button class="primary" id="searchBtn">ابحث الآن</button></div>
+ <details id="uploadBox" class="upbox opt" style="display:none"><summary><span data-ih="up_sum">إرفاق صورة أو فيديو أو ملف <em>(اختياري)</em></span><span id="upCount"></span></summary>
+  <div class="drop" id="drop" data-ih="drop">اسحب صورة أو فيديو أو ملفاً هنا، أو <u>اضغط للاختيار</u><small>صور (JPG / PNG / WebP) • فيديو (تُؤخذ منه لقطات) • PDF • نص (TXT / MD / CSV) — حتى 5 ملفات</small></div>
+  <input type="file" id="fileIn" multiple accept="image/*,video/*,application/pdf,.pdf,.txt,.md,.csv" hidden>
+  <div id="attList" class="attlist"></div><div class="upmsg" id="upMsg"></div>
+ </details>
+ <details id="verRef" class="verbox opt" style="display:none"><summary data-ih="vr_sum">تحقّق من مرجع <em>(اختياري)</em></summary><p class="note" style="margin:0 0 8px" data-i="vr_note">الصق الاستشهاد كاملاً أو العنوان أو رابط DOI.</p>
+  <div class="searchline"><input id="vrIn" type="text" autocomplete="off" placeholder="مثال: Metz, C. (1974). Film Language. Oxford University Press" data-ip="vr_ph"><button class="ghost" id="vrBtn" data-i="vr_btn">تحقّق</button></div>
+ </details>
+ <details id="verClaim" class="verbox opt" style="display:none"><summary data-ih="vc_sum">تحقّق من صحة معلومة <em>(اختياري)</em></summary><p class="note" style="margin:0 0 8px" data-i="vc_note">اكتب المعلومة التي قرأتها أو سمعتها لنتحقق منها.</p>
+  <div class="searchline"><input id="vcIn" type="text" autocomplete="off" placeholder="مثال: ظهرت الموجة الجديدة الفرنسية في أواخر الخمسينيات" data-ip="vc_ph"><button class="ghost" id="vcBtn" data-i="vc_btn">تحقّق</button></div>
+ </details>
+ <div class="filters">
+  <label for="domain" data-i="dom_lbl">المجال</label>
+  <select id="domain"><option value="auto" data-i="d_auto">تلقائي (حسب سؤالك)</option><option value="all" data-i="d_all">كل المجالات</option><option value="cinema" data-i="d_cinema">السينما والدراسات السينمائية</option><option value="photo" data-i="d_photo">التصوير الفوتوغرافي</option><option value="arts" data-i="d_arts">الفنون البصرية والتشكيلية</option><option value="design" data-i="d_design">التصميم الغرافيكي</option></select>
+  <div class="detected" id="detected"></div>
+ </div>
+ <p class="note" id="note"></p>
+ <p class="tries" id="tries"></p>
+</section>
+
+<div class="section-head"><h2 data-i="res_h">النتائج</h2><div class="export"><button class="ghost" id="exWord" data-i="ex_word">تنزيل Word</button><button class="ghost" id="exPdf" data-i="ex_pdf">تنزيل PDF</button></div><span id="count" class="status" data-i="notstarted">لم يبدأ البحث بعد</span></div>
+<div class="results" id="results">
+ <div class="empty" id="emptyMsg" data-i="empty_start">اختر نوع الطلب، اكتب موضوعك، ثم اضغط الزر.</div>
+ <div id="verOut"></div>
+ <div id="aiOut"></div>
+ <div id="payOut"></div>
+ <div id="refOut" class="results" style="margin:0"></div>
+</div>
+
+<section id="about" class="panel" style="margin-bottom:38px">
+ <h2 style="margin-top:0" data-i="about_h">حول ARTIO</h2>
+ <p class="muted" data-i="about_p">ARTIO منصة معرفية متخصصة في البحث الأكاديمي والتحليل البصري ضمن مجالات السينما والتصوير والفنون والتصميم، تجمع بين اكتشاف المراجع وشرح المفاهيم مع الحفاظ على إمكانية التحقق من المصدر.</p>
+</section>
+</main>
+<footer><div class="wrap" data-ih="footer">ARTIO © 2026 — منصة للبحث الأكاديمي والاكتشاف المعرفي<br><span lang="ar">من إعداد: الأخنش علي عبد الرحمان</span></div></footer>
+
+<script>
+/* ===== ARTIO i18n: العربية • English • Français ===== */
+const LOC={ar:'ar-DZ',en:'en-GB',fr:'fr-FR'};
+let LANG='ar';
+try{const s=localStorage.getItem('artio-lang');if(s&&LOC[s])LANG=s;}catch(e){}
+
+const I18N={
+ar:{
+ title:"ARTIO | منصة البحث والتحليل البصري",
+ meta_desc:"ARTIO منصة للبحث الأكاديمي واكتشاف المراجع في السينما والتصوير والفنون والتصميم.",
+ lang_lbl:"اللغة",
+ nav_search:"البحث", nav_about:"حول ARTIO",
+ theme:"لون الخلفية", th_paper:"ورقي", th_sage:"أخضر هادئ", th_mist:"رمادي مزرق", th_night:"ليلي",
+ eyebrow:"من المعلومة إلى الدليل، ومن الصورة إلى المعنى",
+ h1:"ابحث عمّا <span>تحتاج</span>",
+ hero_p:"مراجع أكاديمية، معلومات مفصّلة، مصطلحات، تحليل بصري، وخطط بحث. اختر نوعاً واحداً أو عدة أنواع معاً، والإجابة تظهر هنا داخل الموقع.",
+ what:"ماذا تريد؟ <span class='muted' style='font-size:12px'>(يمكنك اختيار أكثر من نوع)</span>",
+ m_refs:"مراجع أكاديمية", m_info:"معلومة", m_term:"مصطلح", m_visual:"تحليل لوحة", m_plan:"خطة بحث", m_film:"فيلم", m_crit:"تحليل ونقد فيلم",
+ ck_aria:"نوع الطلب", ck_q:"ماذا تريد للفيلم؟", ck_ana:"تحليل", ck_crit:"نقد",
+ up_sum:"إرفاق صورة أو فيديو أو ملف <em>(اختياري)</em>",
+ drop:"اسحب صورة أو فيديو أو ملفاً هنا، أو <u>اضغط للاختيار</u><small>صور (JPG / PNG / WebP) • فيديو (تُؤخذ منه لقطات) • PDF • نص (TXT / MD / CSV) — حتى 5 ملفات</small>",
+ vr_sum:"تحقّق من مرجع <em>(اختياري)</em>", vr_note:"الصق الاستشهاد كاملاً أو العنوان أو رابط DOI.",
+ vr_ph:"مثال: Metz, C. (1974). Film Language. Oxford University Press", vr_btn:"تحقّق",
+ vc_sum:"تحقّق من صحة معلومة <em>(اختياري)</em>", vc_note:"اكتب المعلومة التي قرأتها أو سمعتها لنتحقق منها.",
+ vc_ph:"مثال: ظهرت الموجة الجديدة الفرنسية في أواخر الخمسينيات", vc_btn:"تحقّق",
+ dom_lbl:"المجال", d_auto:"تلقائي (حسب سؤالك)", d_all:"كل المجالات", d_cinema:"السينما والدراسات السينمائية", d_photo:"التصوير الفوتوغرافي", d_arts:"الفنون البصرية والتشكيلية", d_design:"التصميم الغرافيكي",
+ res_h:"النتائج", ex_word:"تنزيل Word", ex_pdf:"تنزيل PDF", notstarted:"لم يبدأ البحث بعد",
+ empty_start:"اختر نوع الطلب، اكتب موضوعك، ثم اضغط الزر.",
+ about_h:"حول ARTIO",
+ about_p:"ARTIO منصة معرفية متخصصة في البحث الأكاديمي والتحليل البصري ضمن مجالات السينما والتصوير والفنون والتصميم، تجمع بين اكتشاف المراجع وشرح المفاهيم مع الحفاظ على إمكانية التحقق من المصدر.",
+ footer:"ARTIO © 2026 — منصة للبحث الأكاديمي والاكتشاف المعرفي<br><span lang='ar'>من إعداد: الأخنش علي عبد الرحمان</span>",
+ q_multi:"موضوعك", hint_multi:"ستظهر نتائج الأنواع المختارة معاً في صفحة واحدة.", btn_search:"ابحث الآن", btn_ask:"اسأل ARTIO",
+ det_auto:"سيُحدَّد المجال تلقائياً من سؤالك.", det_none:"لم يُحدَّد مجال معيّن، سيكون البحث عاماً.", det_found:"المجال المكتشف: ",
+ q_first:"اكتب موضوعك أولاً",
+ st_collect:"جارٍ جمع المعلومات…", st_ready:"الإجابة جاهزة", st_fail:"تعذّر توليد الإجابة",
+ ai_err:"تعذّر الاتصال بالمساعد الذكي. تحقق من اتصال الخادم وإعداد مفتاح OpenAI.",
+ no_ans:"لم تصل إجابة", cont:"أكمل من نقطة التوقف مباشرة دون تكرار ودون مقدمة.",
+ err404:"الخادم لا يجد /api/ask (404). شغّل الموقع بالأمر node server.js وافتحه من http://localhost:3000 ولا تفتح الملف مباشرة، وتأكد أن ask.js داخل مجلد api بجانب server.js.",
+ web_src:"مصادر الويب المعتمدة:", badge:"مساعد ARTIO",
+ thinking_cont:"يواصل المساعد الكتابة", thinking:"يبحث المساعد في الويب والمراجع",
+ follow_ph:"اطرح سؤالاً متابعاً...", send:"إرسال", to_refs:"ابحث عن مراجع حول هذا الموضوع",
+ ai_warn:"إجابة مولّدة بالذكاء الاصطناعي: تحقق من المراجع والاقتباسات في مصدرها الأصلي قبل الاستشهاد بها.",
+ fns:"الهوامش والمراجع:", refs_h:"المراجع الأكاديمية",
+ refs_collecting:"جارٍ جمع المراجع…", refs_col2:"يتم جمع السجلات الأكاديمية…", refs_col3:"يتم جمع السجلات…",
+ refs_status:(n,m)=>`${n} مرجعاً من ${m} مصادر`, refs_more:" (يتواصل الجمع…)", refs_fail:" — تعذّر: ",
+ refs_none:"لم نعثر على نتائج. جرّب كلمات أخرى.", theses_job:"أطروحات",
+ no_title:"عنوان غير متاح", no_author:"المؤلف غير متاح", no_year:"السنة غير متاحة", unspec:"غير محدد", univ_thesis:"أطروحة جامعية",
+ no_abs:"لا يتوفر ملخص في بيانات السجل.", open_doi:"فتح DOI", open_src:"المصدر الأصلي", copy_ref:"نسخ المرجع", copied:"✓ نُسخ",
+ cite_unknown:"مؤلف غير معروف", cite_nodate:"د.ت", cite_in:"في: ", cite_vol:"المجلد ", cite_iss:"العدد ", cite_pp:"ص ", cite_sep:"، ", cite_acc:"تاريخ الاطلاع",
+ thes_phd:"أطروحة دكتوراه", thes_hab:"أطروحة تأهيل جامعي", thes_master:"مذكرة ماستر",
+ att_video:"فيديو · ", att_remove:"إزالة", att_n:n=>` — ${n} مرفق`,
+ f_read:"تعذّرت قراءة الملف", f_img:"صيغة الصورة غير مدعومة في المتصفح", f_vid:"صيغة الفيديو غير مدعومة في المتصفح",
+ f_pdf:"ملف PDF أكبر من 10 ميغابايت", f_vidbig:"الفيديو أكبر من 150 ميغابايت", f_max:"الحد الأقصى 5 ملفات.",
+ f_prep:n=>`جارٍ تجهيز «${n}»…`, f_unsup:"صيغة غير مدعومة (ارفع صورة أو فيديو أو PDF أو نصاً)", warn:"تنبيه: ",
+ attached_q:"تحليل العمل المرفق",
+ no_export:"لا توجد نتائج لتنزيلها بعد", doc_meta_h:"بيانات البحث", doc_topic:"موضوع البحث:", doc_kind:"نوع الطلب:", doc_field:"المجال:", doc_files:"الملفات المرفقة:",
+ doc_ver:"نتائج التحقق", doc_foot:"مولَّد بمساعدة الذكاء الاصطناعي ومن خدمات فهرسة خارجية: تحقق من المصادر الأصلية قبل الاستشهاد.", fname:"نتائج",
+ vr_checking:"يتم التحقق من المرجع في الفهارس", vr_fail:"تعذّر التحقق. حاول مجدداً.",
+ vc_checking:"يتحقق ARTIO من المعلومة: يبحث في الويب والسجلات الأكاديمية", vc_fail:"تعذّر التحقق من المعلومة. تحقق من اتصال الخادم وإعداد مفتاح OpenAI.",
+ score:"درجة التطابق: ", n_na:"غير متاح", open_source:"فتح المصدر", or:" أو ",
+ note_year:(y,ys)=>`سنة النشر في الفهرس ${y} وليست ${ys}`, note_author:a=>`اسم المؤلف المذكور لا يطابق مؤلفي السجل (${a})`,
+ note_doi:"العنوان المذكور لا يطابق عنوان السجل المرتبط بهذا الـ DOI",
+ v_doi_diff:"الـ DOI موجود لكنه يشير إلى عمل مختلف عمّا كتبته. راجع البيانات أدناه.",
+ v_ok_doi:"الـ DOI صحيح ومسجَّل، ويشير إلى المرجع التالي. قارن بياناته بما لديك.",
+ v_ok:"وجدنا في الفهارس المفتوحة سجلاً يطابق العنوان، ولم نجد تعارضاً في السنة أو المؤلف.",
+ v_part1:"المرجع موجود لكن بعض بياناته تختلف عمّا كتبته (انظر التنبيهات). صحّحها قبل الاستشهاد.",
+ v_part2:"وجدنا سجلاً قريباً لكن التطابق غير كامل. قد يكون هو مرجعك بعنوان أو بيانات مختلفة.",
+ v_bad_doi:"الـ DOI غير مسجَّل في Crossref ولا في DataCite، وقد يكون به خطأ في الكتابة.",
+ v_bad:"لم نجد في الفهارس المفتوحة (Crossref وOpenAlex وGoogle Books وHAL) سجلاً مطابقاً. هذا لا يثبت أن المرجع غير موجود (كتب قديمة، رسائل جامعية، مواد غير مفهرسة)، لكن تحقّق منه يدوياً قبل الاستشهاد به، فقد يكون مختلَقاً أو بعنوان خاطئ.",
+ lab_ok:"المرجع موجود ومطابق", lab_part:"تطابق جزئي — راجع الفروق", lab_bad:"لم نعثر على مرجع مطابق",
+ vb_ref:"التحقق من المرجع", closest:"أقرب النتائج (تطابق ضعيف):", matching:"السجلات المطابقة:",
+ vr_warn:"التحقق آلي ويعتمد على فهارس مفتوحة: غياب المرجع منها لا يعني بالضرورة أنه غير موجود، ووجوده لا يغني عن مراجعة النص الأصلي.",
+ vc_badge:"التحقق من المعلومة", verdict:"الحكم: ",
+ vd_ok:"صحيحة", vd_part:"صحيحة جزئياً", vd_bad:"غير صحيحة", vd_unk:"لا يمكن التأكد",
+ vc_warn:"تحقق آلي بالذكاء الاصطناعي ومصادر الويب: راجع المصادر الأصلية قبل اعتماد الحكم أو الاستشهاد به.",
+ tries_full:"الاستعمال الكامل مفعّل.", tries_dev:"وضع المطوّر: محاولات غير محدودة.",
+ tries_left:(n,tot)=>`المحاولات المجانية المتبقية: ${n} من ${tot}`,
+ dev402:"وضع المطوّر يلغي العدّاد في المتصفح فقط، لكن الخادم (api/ask.js) ما زال يرفض الطلب بالرمز 402. عدّل حدّ المحاولات في الخادم أو فعّل رمزاً صالحاً.",
+ pay_h:"انتهت المحاولات المجانية", pay_p:n=>`استعملت ${n} محاولات مجانية. لمواصلة الاستعمال ادفع عبر بريدي موب (BaridiMob) ثم فعّل حسابك برمز:`,
+ pay_1:"افتح تطبيق <b>بريدي موب</b> واختر «تحويل».", pay_amt:"المبلغ المطلوب",
+ pay_2:(p,r,h)=>`حوّل ${p} إلى الحساب (RIP): <span class="rip">${r}</span>${h?' باسم '+h:''}.`,
+ pay_3:c=>`أرسل صورة وصل الدفع ${c?'إلى '+c:'إلى صاحب الموقع'} لتتسلّم رمز التفعيل.`,
+ pay_4:"أدخل الرمز هنا:", pay_code_ph:"رمز التفعيل", pay_btn:"تفعيل", pay_checking:"جارٍ التحقق…", pay_bad:"الرمز غير صحيح.", pay_net:"تعذّر الاتصال بالخادم.", pay_done:"تم تفعيل الاستعمال الكامل"
+},
+en:{
+ title:"ARTIO | Research and visual analysis platform",
+ meta_desc:"ARTIO is a platform for academic research and reference discovery in cinema, photography, the arts and design.",
+ lang_lbl:"Language",
+ nav_search:"Search", nav_about:"About ARTIO",
+ theme:"Background colour", th_paper:"Paper", th_sage:"Soft green", th_mist:"Blue-grey", th_night:"Night",
+ eyebrow:"From information to evidence, from image to meaning",
+ h1:"Search for what <span>you need</span>",
+ hero_p:"Academic references, detailed information, terminology, visual analysis and research plans. Pick one type or several together; the answer appears right here on the site.",
+ what:"What do you want? <span class='muted' style='font-size:12px'>(you can pick more than one type)</span>",
+ m_refs:"Academic references", m_info:"Information", m_term:"Term", m_visual:"Artwork analysis", m_plan:"Research plan", m_film:"Film", m_crit:"Film analysis & critique",
+ ck_aria:"Request type", ck_q:"What do you want for the film?", ck_ana:"Analysis", ck_crit:"Critique",
+ up_sum:"Attach an image, video or file <em>(optional)</em>",
+ drop:"Drag an image, video or file here, or <u>click to choose</u><small>Images (JPG / PNG / WebP) • Video (frames are extracted) • PDF • Text (TXT / MD / CSV) — up to 5 files</small>",
+ vr_sum:"Verify a reference <em>(optional)</em>", vr_note:"Paste the full citation, the title, or a DOI link.",
+ vr_ph:"Example: Metz, C. (1974). Film Language. Oxford University Press", vr_btn:"Verify",
+ vc_sum:"Fact-check a claim <em>(optional)</em>", vc_note:"Type the claim you read or heard so we can check it.",
+ vc_ph:"Example: The French New Wave emerged in the late 1950s", vc_btn:"Verify",
+ dom_lbl:"Field", d_auto:"Automatic (from your question)", d_all:"All fields", d_cinema:"Cinema and film studies", d_photo:"Photography", d_arts:"Visual and plastic arts", d_design:"Graphic design",
+ res_h:"Results", ex_word:"Download Word", ex_pdf:"Download PDF", notstarted:"No search yet",
+ empty_start:"Choose a request type, write your topic, then press the button.",
+ about_h:"About ARTIO",
+ about_p:"ARTIO is a knowledge platform specialised in academic research and visual analysis across cinema, photography, the arts and design. It combines reference discovery with concept explanation while keeping every source verifiable.",
+ footer:"ARTIO © 2026 — A platform for academic research and knowledge discovery<br>Prepared by: <span lang='ar'>الأخنش علي عبد الرحمان</span>",
+ q_multi:"Your topic", hint_multi:"The results for the selected types will appear together on one page.", btn_search:"Search now", btn_ask:"Ask ARTIO",
+ det_auto:"The field will be detected automatically from your question.", det_none:"No specific field detected; the search will be general.", det_found:"Detected field: ",
+ q_first:"Write your topic first",
+ st_collect:"Gathering information…", st_ready:"Answer ready", st_fail:"Could not generate the answer",
+ ai_err:"Could not reach the AI assistant. Check the server connection and the OpenAI key setup.",
+ no_ans:"No answer received", cont:"Continue exactly from where you stopped, with no repetition and no introduction.",
+ err404:"The server cannot find /api/ask (404). Start the site with node server.js and open it from http://localhost:3000 instead of opening the file directly, and make sure ask.js is inside an api folder next to server.js.",
+ web_src:"Web sources used:", badge:"ARTIO assistant",
+ thinking_cont:"The assistant is still writing", thinking:"The assistant is searching the web and references",
+ follow_ph:"Ask a follow-up question...", send:"Send", to_refs:"Find references on this topic",
+ ai_warn:"AI-generated answer: check references and quotations in their original source before citing them.",
+ fns:"Notes and references:", refs_h:"Academic references",
+ refs_collecting:"Gathering references…", refs_col2:"Collecting academic records…", refs_col3:"Collecting records…",
+ refs_status:(n,m)=>`${n} references from ${m} sources`, refs_more:" (still collecting…)", refs_fail:" — failed: ",
+ refs_none:"No results found. Try other words.", theses_job:"Theses",
+ no_title:"Title unavailable", no_author:"Author unavailable", no_year:"Year unavailable", unspec:"Not specified", univ_thesis:"University thesis",
+ no_abs:"No abstract available in the record.", open_doi:"Open DOI", open_src:"Original source", copy_ref:"Copy reference", copied:"✓ Copied",
+ cite_unknown:"Unknown author", cite_nodate:"n.d.", cite_in:"in: ", cite_vol:"vol. ", cite_iss:"no. ", cite_pp:"pp. ", cite_sep:", ", cite_acc:"accessed",
+ thes_phd:"PhD thesis", thes_hab:"Habilitation thesis", thes_master:"Master’s thesis",
+ att_video:"Video · ", att_remove:"Remove", att_n:n=>` — ${n} attached`,
+ f_read:"Could not read the file", f_img:"Image format not supported by the browser", f_vid:"Video format not supported by the browser",
+ f_pdf:"PDF larger than 10 MB", f_vidbig:"Video larger than 150 MB", f_max:"Maximum 5 files.",
+ f_prep:n=>`Preparing “${n}”…`, f_unsup:"Unsupported format (upload an image, a video, a PDF or text)", warn:"Notice: ",
+ attached_q:"Analysis of the attached work",
+ no_export:"No results to download yet", doc_meta_h:"Search details", doc_topic:"Topic:", doc_kind:"Request type:", doc_field:"Field:", doc_files:"Attached files:",
+ doc_ver:"Verification results", doc_foot:"Generated with the help of AI and external indexing services: check the original sources before citing.", fname:"results",
+ vr_checking:"Checking the reference in the indexes", vr_fail:"Verification failed. Try again.",
+ vc_checking:"ARTIO is checking the claim: searching the web and academic records", vc_fail:"Could not verify the claim. Check the server connection and the OpenAI key setup.",
+ score:"Match score: ", n_na:"n/a", open_source:"Open source", or:" or ",
+ note_year:(y,ys)=>`The publication year in the index is ${y}, not ${ys}`, note_author:a=>`The author you gave does not match the record’s authors (${a})`,
+ note_doi:"The title you gave does not match the record linked to this DOI",
+ v_doi_diff:"The DOI exists but points to a different work than the one you wrote. Review the data below.",
+ v_ok_doi:"The DOI is valid and registered, and points to the following reference. Compare its data with yours.",
+ v_ok:"We found a record in the open indexes that matches the title, with no conflict in year or author.",
+ v_part1:"The reference exists but some of its data differ from what you wrote (see the notes). Correct them before citing.",
+ v_part2:"We found a close record but the match is incomplete. It may be your reference with a different title or data.",
+ v_bad_doi:"The DOI is not registered in Crossref or DataCite and may contain a typo.",
+ v_bad:"We found no matching record in the open indexes (Crossref, OpenAlex, Google Books and HAL). This does not prove the reference does not exist (old books, theses, unindexed material), but check it manually before citing it: it may be fabricated or have a wrong title.",
+ lab_ok:"Reference found and matching", lab_part:"Partial match — review the differences", lab_bad:"No matching reference found",
+ vb_ref:"Reference check", closest:"Closest results (weak match):", matching:"Matching records:",
+ vr_warn:"The check is automated and relies on open indexes: a reference missing from them does not necessarily not exist, and finding it does not replace reading the original text.",
+ vc_badge:"Claim check", verdict:"Verdict: ",
+ vd_ok:"Correct", vd_part:"Partly correct", vd_bad:"Incorrect", vd_unk:"Cannot be confirmed",
+ vc_warn:"Automated check using AI and web sources: review the original sources before relying on the verdict or citing it.",
+ tries_full:"Full access is active.", tries_dev:"Developer mode: unlimited attempts.",
+ tries_left:(n,tot)=>`Free attempts left: ${n} of ${tot}`,
+ dev402:"Developer mode only removes the counter in the browser, but the server (api/ask.js) still rejects the request with status 402. Change the attempt limit on the server or activate a valid code.",
+ pay_h:"Free attempts used up", pay_p:n=>`You have used your ${n} free attempts. To keep going, pay through BaridiMob and then activate your account with a code:`,
+ pay_1:"Open the <b>BaridiMob</b> app and choose “Transfer”.", pay_amt:"the required amount",
+ pay_2:(p,r,h)=>`Transfer ${p} to account (RIP): <span class="rip">${r}</span>${h?' in the name of '+h:''}.`,
+ pay_3:c=>`Send a photo of the payment receipt ${c?'to '+c:'to the site owner'} to receive your activation code.`,
+ pay_4:"Enter the code here:", pay_code_ph:"Activation code", pay_btn:"Activate", pay_checking:"Checking…", pay_bad:"Invalid code.", pay_net:"Could not reach the server.", pay_done:"Full access activated"
+},
+fr:{
+ title:"ARTIO | Plateforme de recherche et d’analyse visuelle",
+ meta_desc:"ARTIO est une plateforme de recherche académique et de découverte de références en cinéma, photographie, arts et design.",
+ lang_lbl:"Langue",
+ nav_search:"Recherche", nav_about:"À propos d’ARTIO",
+ theme:"Couleur de fond", th_paper:"Papier", th_sage:"Vert doux", th_mist:"Gris bleuté", th_night:"Nuit",
+ eyebrow:"De l’information à la preuve, de l’image au sens",
+ h1:"Cherchez ce dont <span>vous avez besoin</span>",
+ hero_p:"Références académiques, informations détaillées, terminologie, analyse visuelle et plans de recherche. Choisissez un ou plusieurs types à la fois ; la réponse s’affiche ici, sur le site.",
+ what:"Que souhaitez-vous ? <span class='muted' style='font-size:12px'>(vous pouvez choisir plusieurs types)</span>",
+ m_refs:"Références académiques", m_info:"Information", m_term:"Terme", m_visual:"Analyse d’œuvre", m_plan:"Plan de recherche", m_film:"Film", m_crit:"Analyse et critique de film",
+ ck_aria:"Type de demande", ck_q:"Que voulez-vous pour le film ?", ck_ana:"Analyse", ck_crit:"Critique",
+ up_sum:"Joindre une image, une vidéo ou un fichier <em>(facultatif)</em>",
+ drop:"Glissez une image, une vidéo ou un fichier ici, ou <u>cliquez pour choisir</u><small>Images (JPG / PNG / WebP) • Vidéo (des images en sont extraites) • PDF • Texte (TXT / MD / CSV) — jusqu’à 5 fichiers</small>",
+ vr_sum:"Vérifier une référence <em>(facultatif)</em>", vr_note:"Collez la citation complète, le titre ou un lien DOI.",
+ vr_ph:"Exemple : Metz, C. (1974). Film Language. Oxford University Press", vr_btn:"Vérifier",
+ vc_sum:"Vérifier une affirmation <em>(facultatif)</em>", vc_note:"Saisissez l’affirmation que vous avez lue ou entendue pour que nous la vérifiions.",
+ vc_ph:"Exemple : la Nouvelle Vague française est apparue à la fin des années 1950", vc_btn:"Vérifier",
+ dom_lbl:"Domaine", d_auto:"Automatique (selon votre question)", d_all:"Tous les domaines", d_cinema:"Cinéma et études cinématographiques", d_photo:"Photographie", d_arts:"Arts visuels et plastiques", d_design:"Design graphique",
+ res_h:"Résultats", ex_word:"Télécharger Word", ex_pdf:"Télécharger PDF", notstarted:"Aucune recherche pour l’instant",
+ empty_start:"Choisissez un type de demande, saisissez votre sujet, puis appuyez sur le bouton.",
+ about_h:"À propos d’ARTIO",
+ about_p:"ARTIO est une plateforme de connaissance spécialisée dans la recherche académique et l’analyse visuelle en cinéma, photographie, arts et design. Elle associe la découverte de références et l’explication des concepts, tout en gardant chaque source vérifiable.",
+ footer:"ARTIO © 2026 — Plateforme de recherche académique et de découverte du savoir<br>Réalisé par : <span lang='ar'>الأخنش علي عبد الرحمان</span>",
+ q_multi:"Votre sujet", hint_multi:"Les résultats des types choisis s’afficheront ensemble sur une seule page.", btn_search:"Rechercher", btn_ask:"Demander à ARTIO",
+ det_auto:"Le domaine sera détecté automatiquement à partir de votre question.", det_none:"Aucun domaine précis détecté ; la recherche sera générale.", det_found:"Domaine détecté : ",
+ q_first:"Saisissez d’abord votre sujet",
+ st_collect:"Collecte des informations…", st_ready:"Réponse prête", st_fail:"Impossible de générer la réponse",
+ ai_err:"Impossible de joindre l’assistant IA. Vérifiez la connexion au serveur et la configuration de la clé OpenAI.",
+ no_ans:"Aucune réponse reçue", cont:"Continuez exactement là où vous vous êtes arrêté, sans répétition ni introduction.",
+ err404:"Le serveur ne trouve pas /api/ask (404). Lancez le site avec node server.js et ouvrez-le depuis http://localhost:3000 au lieu d’ouvrir le fichier directement, et vérifiez que ask.js se trouve dans un dossier api à côté de server.js.",
+ web_src:"Sources web utilisées :", badge:"Assistant ARTIO",
+ thinking_cont:"L’assistant poursuit la rédaction", thinking:"L’assistant explore le web et les références",
+ follow_ph:"Posez une question de suivi...", send:"Envoyer", to_refs:"Chercher des références sur ce sujet",
+ ai_warn:"Réponse générée par IA : vérifiez les références et les citations dans leur source originale avant de les citer.",
+ fns:"Notes et références :", refs_h:"Références académiques",
+ refs_collecting:"Collecte des références…", refs_col2:"Collecte des notices académiques…", refs_col3:"Collecte des notices…",
+ refs_status:(n,m)=>`${n} références issues de ${m} sources`, refs_more:" (collecte en cours…)", refs_fail:" — échec : ",
+ refs_none:"Aucun résultat. Essayez d’autres mots.", theses_job:"Thèses",
+ no_title:"Titre indisponible", no_author:"Auteur indisponible", no_year:"Année indisponible", unspec:"Non précisé", univ_thesis:"Thèse universitaire",
+ no_abs:"Aucun résumé disponible dans la notice.", open_doi:"Ouvrir le DOI", open_src:"Source originale", copy_ref:"Copier la référence", copied:"✓ Copié",
+ cite_unknown:"Auteur inconnu", cite_nodate:"s.d.", cite_in:"dans : ", cite_vol:"vol. ", cite_iss:"n° ", cite_pp:"p. ", cite_sep:", ", cite_acc:"consulté le",
+ thes_phd:"Thèse de doctorat", thes_hab:"Habilitation à diriger des recherches", thes_master:"Mémoire de master",
+ att_video:"Vidéo · ", att_remove:"Retirer", att_n:n=>` — ${n} joint(s)`,
+ f_read:"Impossible de lire le fichier", f_img:"Format d’image non pris en charge par le navigateur", f_vid:"Format vidéo non pris en charge par le navigateur",
+ f_pdf:"PDF de plus de 10 Mo", f_vidbig:"Vidéo de plus de 150 Mo", f_max:"Maximum 5 fichiers.",
+ f_prep:n=>`Préparation de « ${n} »…`, f_unsup:"Format non pris en charge (téléversez une image, une vidéo, un PDF ou du texte)", warn:"Attention : ",
+ attached_q:"Analyse de l’œuvre jointe",
+ no_export:"Aucun résultat à télécharger pour l’instant", doc_meta_h:"Détails de la recherche", doc_topic:"Sujet :", doc_kind:"Type de demande :", doc_field:"Domaine :", doc_files:"Fichiers joints :",
+ doc_ver:"Résultats de la vérification", doc_foot:"Généré avec l’aide de l’IA et de services d’indexation externes : vérifiez les sources originales avant de citer.", fname:"resultats",
+ vr_checking:"Vérification de la référence dans les index", vr_fail:"Échec de la vérification. Réessayez.",
+ vc_checking:"ARTIO vérifie l’affirmation : recherche sur le web et dans les notices académiques", vc_fail:"Impossible de vérifier l’affirmation. Vérifiez la connexion au serveur et la configuration de la clé OpenAI.",
+ score:"Score de correspondance : ", n_na:"n/d", open_source:"Ouvrir la source", or:" ou ",
+ note_year:(y,ys)=>`L’année de publication dans l’index est ${y} et non ${ys}`, note_author:a=>`L’auteur indiqué ne correspond pas aux auteurs de la notice (${a})`,
+ note_doi:"Le titre indiqué ne correspond pas à la notice liée à ce DOI",
+ v_doi_diff:"Le DOI existe mais renvoie à une autre œuvre que celle que vous avez saisie. Consultez les données ci-dessous.",
+ v_ok_doi:"Le DOI est valide et enregistré, et renvoie à la référence suivante. Comparez ses données avec les vôtres.",
+ v_ok:"Nous avons trouvé dans les index ouverts une notice qui correspond au titre, sans conflit sur l’année ou l’auteur.",
+ v_part1:"La référence existe mais certaines données diffèrent de votre saisie (voir les remarques). Corrigez-les avant de citer.",
+ v_part2:"Nous avons trouvé une notice proche mais la correspondance est incomplète. Ce peut être votre référence avec un titre ou des données différents.",
+ v_bad_doi:"Le DOI n’est enregistré ni dans Crossref ni dans DataCite et peut contenir une faute de frappe.",
+ v_bad:"Aucune notice correspondante dans les index ouverts (Crossref, OpenAlex, Google Books et HAL). Cela ne prouve pas que la référence n’existe pas (livres anciens, thèses, documents non indexés), mais vérifiez-la manuellement avant de la citer : elle peut être inventée ou avoir un titre erroné.",
+ lab_ok:"Référence trouvée et conforme", lab_part:"Correspondance partielle — vérifiez les différences", lab_bad:"Aucune référence correspondante trouvée",
+ vb_ref:"Vérification de la référence", closest:"Résultats les plus proches (correspondance faible) :", matching:"Notices correspondantes :",
+ vr_warn:"La vérification est automatique et repose sur des index ouverts : l’absence d’une référence ne signifie pas forcément qu’elle n’existe pas, et sa présence ne dispense pas de lire le texte original.",
+ vc_badge:"Vérification de l’affirmation", verdict:"Verdict : ",
+ vd_ok:"Correcte", vd_part:"Partiellement correcte", vd_bad:"Incorrecte", vd_unk:"Impossible à confirmer",
+ vc_warn:"Vérification automatique par IA et sources web : consultez les sources originales avant de retenir le verdict ou de le citer.",
+ tries_full:"Accès complet activé.", tries_dev:"Mode développeur : tentatives illimitées.",
+ tries_left:(n,tot)=>`Tentatives gratuites restantes : ${n} sur ${tot}`,
+ dev402:"Le mode développeur supprime seulement le compteur dans le navigateur, mais le serveur (api/ask.js) rejette encore la requête avec le code 402. Modifiez la limite de tentatives côté serveur ou activez un code valide.",
+ pay_h:"Tentatives gratuites épuisées", pay_p:n=>`Vous avez utilisé vos ${n} tentatives gratuites. Pour continuer, payez via BaridiMob puis activez votre compte avec un code :`,
+ pay_1:"Ouvrez l’application <b>BaridiMob</b> et choisissez « Virement ».", pay_amt:"le montant demandé",
+ pay_2:(p,r,h)=>`Virez ${p} sur le compte (RIP) : <span class="rip">${r}</span>${h?' au nom de '+h:''}.`,
+ pay_3:c=>`Envoyez une photo du reçu de paiement ${c?'à '+c:'au propriétaire du site'} pour recevoir votre code d’activation.`,
+ pay_4:"Saisissez le code ici :", pay_code_ph:"Code d’activation", pay_btn:"Activer", pay_checking:"Vérification…", pay_bad:"Code invalide.", pay_net:"Impossible de joindre le serveur.", pay_done:"Accès complet activé"
+}
+};
+
+/* نصوص أنواع الطلب (الواجهة فقط؛ تعليمات النموذج تبقى كما هي) */
+const MT={
+en:{
+ refs:{ph:"Example: semiotics of the image in cinema",lbl:"Research topic or keywords",hint:"Search for academic references, or verify one you already have.",note:"Data is retrieved directly from indexing services. Some records may lack an abstract or full text."},
+ info:{ph:"Example: the French New Wave",lbl:"The information you want",hint:"A detailed answer based only on books, theses and scholarly articles, which continues automatically until the topic is covered.",note:"A detailed answer may take a minute or more because it searches several sources."},
+ term:{ph:"Example: denotation and connotation, mise-en-scène",lbl:"The term",hint:"Definition of the term with its English, French and Arabic equivalents and its theoretical context.",note:"Translations of terms vary between authors, so check the accepted translation in your reference."},
+ visual:{ph:"Example: Picasso’s Guernica, or upload a photo of the painting",lbl:"Name of the artwork (optional if you upload its image)",hint:"Artwork analysis: description, composition, colour, light, meaning and artistic context. You can upload an image of the work.",note:"ARTIO sees the image if you upload it. The analysis is a suggestion; check the artwork’s details (artist, year, museum) in a reliable source."},
+ plan:{ph:"Example: representation of identity in contemporary photography",lbl:"Your research topic",hint:"Suggests a research question, sub-questions, method, keywords and types of sources.",note:"The plan is a first suggestion, to be adjusted by the researcher with their supervisor."},
+ film:{ph:"Example: The Battle of Algiers, or Casablanca",lbl:"Film title",hint:"Type the film title and get all its details: production, crew, story, awards and reception.",note:"If several films share the title, add the year or the director. Information comes from web sources, so verify it."},
+ crit:{ph:"Example: The Battle of Algiers",lbl:"Film title",hint:"Choose “Analysis” or “Critique”, then type the film title.",note:"Analysis and critique are interpretive and open to debate; sources are cited when available."}
+},
+fr:{
+ refs:{ph:"Exemple : sémiologie de l’image au cinéma",lbl:"Sujet de recherche ou mots-clés",hint:"Cherchez des références académiques ou vérifiez-en une que vous avez déjà.",note:"Les données sont récupérées directement auprès de services d’indexation. Certaines notices peuvent ne pas avoir de résumé ni de texte intégral."},
+ info:{ph:"Exemple : la Nouvelle Vague française",lbl:"L’information recherchée",hint:"Une réponse détaillée fondée uniquement sur des livres, thèses et articles scientifiques, qui se poursuit automatiquement jusqu’à couvrir le sujet.",note:"Une réponse détaillée peut prendre une minute ou plus car elle interroge plusieurs sources."},
+ term:{ph:"Exemple : dénotation et connotation, mise en scène",lbl:"Le terme",hint:"Définition du terme avec ses équivalents en anglais, en français et en arabe et son contexte théorique.",note:"Les traductions des termes varient selon les auteurs ; vérifiez la traduction retenue dans votre référence."},
+ visual:{ph:"Exemple : Guernica de Picasso, ou téléversez une image du tableau",lbl:"Nom de l’œuvre (facultatif si vous téléversez son image)",hint:"Analyse d’œuvre : description, composition, couleur, lumière, signification et contexte artistique. Vous pouvez téléverser l’image de l’œuvre.",note:"ARTIO voit l’image si vous la téléversez. L’analyse est indicative ; vérifiez les données de l’œuvre (artiste, année, musée) dans une source fiable."},
+ plan:{ph:"Exemple : la représentation de l’identité dans la photographie contemporaine",lbl:"Votre sujet de recherche",hint:"Propose une problématique, des sous-questions, une méthode, des mots-clés et des types de sources.",note:"Le plan est une première proposition, à ajuster par le chercheur avec son directeur."},
+ film:{ph:"Exemple : La Bataille d’Alger, ou Casablanca",lbl:"Titre du film",hint:"Saisissez le titre du film pour obtenir toutes ses informations : production, équipe, histoire, prix et réception.",note:"Si plusieurs films portent le même titre, indiquez l’année ou le réalisateur. Les informations proviennent du web ; vérifiez-les."},
+ crit:{ph:"Exemple : La Bataille d’Alger",lbl:"Titre du film",hint:"Choisissez « Analyse » ou « Critique », puis saisissez le titre du film.",note:"L’analyse et la critique relèvent de l’interprétation et sont discutables ; les sources sont citées lorsqu’elles existent."}
+}};
+
+/* أنواع المراجع (القيم الداخلية بالعربية، وتُترجم عند العرض فقط) */
+const TY={
+en:{'مقال علمي':'Scholarly article','كتاب':'Book','فصل من كتاب':'Book chapter','أطروحة':'Thesis','مراجعة علمية':'Review article','أطروحة تأهيل':'Habilitation thesis','مذكرة':'Master’s thesis','مقال (وصول حر)':'Article (open access)'},
+fr:{'مقال علمي':'Article scientifique','كتاب':'Livre','فصل من كتاب':'Chapitre d’ouvrage','أطروحة':'Thèse','مراجعة علمية':'Article de synthèse','أطروحة تأهيل':'Habilitation','مذكرة':'Mémoire','مقال (وصول حر)':'Article (libre accès)'}
+};
+
+/* توجيه لغة جواب النموذج */
+const LANGDIR={ar:'',
+en:' IMPORTANT: Write your entire answer in English (the instructions above are in Arabic only for convenience; ignore the instruction to answer in Arabic). Put Arabic or French terms in parentheses when useful, and write the section headings in English.',
+fr:' IMPORTANT : rédigez toute votre réponse en français (les consignes ci-dessus sont en arabe par commodité ; ignorez la consigne de répondre en arabe). Indiquez les termes arabes ou anglais entre parenthèses lorsque c’est utile, et rédigez les titres de section en français.'};
+const VERIFY_DIR={ar:'',
+en:' IMPORTANT: write the headings and the body in English, but keep the first verdict line EXACTLY in the Arabic form specified above.',
+fr:' IMPORTANT : rédigez les titres et le corps en français, mais gardez la première ligne du verdict EXACTEMENT sous la forme arabe indiquée ci-dessus.'};
+
+function t(k,...a){
+ const v=(I18N[LANG]&&I18N[LANG][k]!==undefined)?I18N[LANG][k]:(I18N.ar[k]!==undefined?I18N.ar[k]:k);
+ return typeof v==='function'?v(...a):v;
+}
+function mt(m,f){
+ if(LANG!=='ar'){const o=MT[LANG]&&MT[LANG][m]&&MT[LANG][m][f];if(o!==undefined)return o;}
+ return MODES[m][f];
+}
+const tt=ty=>LANG==='ar'?ty:((TY[LANG]&&TY[LANG][ty])||ty);
+const fa=s=>LANG==='ar'?String(s||''):String(s||'').replace(/،\s?/g,', ');
+const uv=v=>v==='غير محدد'?t('unspec'):v==='أطروحة جامعية'?t('univ_thesis'):v;
+function trNote(n){
+ if(LANG==='ar')return n;
+ let m;
+ if((m=n.match(/^سنة النشر في الفهرس (.+) وليست (.+)$/)))return t('note_year',m[1],m[2].split(' أو ').join(t('or')));
+ if((m=n.match(/^اسم المؤلف المذكور لا يطابق مؤلفي السجل \((.*)\)$/)))return t('note_author',fa(m[1]));
+ if(n.indexOf('العنوان المذكور لا يطابق عنوان السجل')===0)return t('note_doi');
+ return n;
+}
+
+function applyLang(l){
+ if(!LOC[l])l='ar';
+ LANG=l;try{localStorage.setItem('artio-lang',l);}catch(e){}
+ const R=document.documentElement;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';
+ document.title=t('title');
+ const md=document.querySelector('meta[name=description]');if(md)md.setAttribute('content',t('meta_desc'));
+ document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=t(e.dataset.i);});
+ document.querySelectorAll('[data-ih]').forEach(e=>{e.innerHTML=t(e.dataset.ih);});
+ document.querySelectorAll('[data-ip]').forEach(e=>{e.placeholder=t(e.dataset.ip);});
+ document.querySelectorAll('[data-ia]').forEach(e=>{const v=t(e.dataset.ia);e.setAttribute('aria-label',v);});
+ document.querySelectorAll('#themes button').forEach(b=>{const v=t('th_'+b.dataset.t);b.title=v;b.setAttribute('aria-label',v);});
+ document.querySelectorAll('#langs button').forEach(b=>{b.classList.toggle('on',b.dataset.l===l);b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});
+ const g=n=>document.getElementById(n);
+ if(g('payCode'))g('payCode').placeholder=t('pay_code_ph');
+ try{if(typeof refreshModes==='function')refreshModes([...modes][modes.size-1]);}catch(e){}
+ try{if(typeof updateDetected==='function')updateDetected();}catch(e){}
+ try{if(typeof updTries==='function')updTries();}catch(e){}
+ try{if(typeof updateCount==='function'&&!status.ai&&!status.refs)updateCount();}catch(e){}
+ try{if(typeof history!=='undefined'&&history.length&&history.length%2===0&&typeof renderAI==='function')renderAI(false);}catch(e){}
+}
+function initLang(){
+ document.querySelectorAll('#langs button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.l)));
+ applyLang(LANG);
+}
+
+</script>
+<script>
+/* ===== إعدادات الذكاء الاصطناعي =====
+   داخل واجهة Claude يعمل الرابط التالي مباشرة بدون مفتاح.
+   عند نشر الموقع خارجها: ضع هنا رابط خادم وسيط (proxy) يحمل مفتاح API،
+   ولا تضع المفتاح أبداً داخل هذا الملف. */
+// يتصل المتصفح بخادم ARTIO الآمن؛ مفتاح OpenAI يبقى على الخادم فقط.
+const AI_ENDPOINT = location.protocol==='file:' ? 'http://localhost:3000/api/ask' : '/api/ask';
+
+const BASE_SYS = "أنت مساعد منصة ARTIO، وهي منصة بحث أكاديمي في السينما والتصوير والفنون البصرية والتصميم الغرافيكي. أجب بالعربية الفصحى المبسطة، واذكر المصطلح الأجنبي (إنجليزي أو فرنسي) بين قوسين عند الحاجة. كن دقيقاً، ولا تختلق مراجع أو اقتباسات أو أرقام صفحات أو سنوات نشر؛ إن لم تكن متأكداً فقل ذلك صراحة. اذكر فقط المؤلفين والكتب التي أنت واثق منها. نظّم الجواب بعناوين وقوائم واضحة. إن كان السؤال خارج نطاق المنصة (السينما، التصوير، الفنون البصرية، التصميم، ومنهجية البحث المتعلقة بها) فنبّه المستخدم بلطف في سطر واحد، ثم أجب إن أمكن.";
+const WEB_SYS = " استعمل أداة البحث في الويب عدة مرات (بالعربية والإنجليزية والفرنسية عند الحاجة) لجمع المعلومات والتحقق منها من مصادر متنوعة، وقارن بينها ونبّه إلى الخلافات بين المصادر. لا تكتب الروابط داخل النص لأن المنصة تعرض مصادر الويب تلقائياً.";
+
+const MODES = {
+ refs:{ph:"مثال: سيميائية الصورة في السينما",lbl:"موضوع البحث أو الكلمات المفتاحية",hint:"ابحث عن مراجع أكاديمية، أو تحقّق من مرجع لديك.",note:"تُسترجع البيانات مباشرة من خدمات الفهرسة. قد تكون بعض السجلات بلا ملخص أو نص كامل.",title:"المراجع الأكاديمية"},
+ info:{ph:"مثال: الموجة الجديدة الفرنسية",lbl:"المعلومة التي تريدها",hint:"جواب مفصّل يعتمد على كتب وأطروحات ومقالات علمية فقط، ويُكمل نفسه تلقائياً حتى يستوفي الموضوع.",note:"قد يستغرق الجواب المفصّل دقيقة أو أكثر لأنه يبحث في عدة مصادر.",title:"المعلومات",ins:"قدّم جواباً مفصّلاً تفصيلاً شاملاً وعميقاً لا يترك جانباً مهماً، ولا تختصر، وأعطِ كل جانب حقه بالترتيب: مدخل وتعريف، السياق التاريخي والتطور، المفاهيم والخصائص الأساسية، الأعلام والأعمال والمدارس المرتبطة، التأثير والنقد والنقاشات الأكاديمية، أمثلة وتطبيقات، ثم خلاصة، ثم قسم «نقاط للتحقق» يذكر ما ينبغي مراجعته في مصادر موثوقة."},
+ term:{ph:"مثال: التعيين والتضمين، mise-en-scène",lbl:"المصطلح",hint:"تعريف المصطلح مع مقابلاته بالإنجليزية والفرنسية وسياقه النظري.",note:"تختلف ترجمات المصطلحات العربية بين المؤلفين، فتحقق من الترجمة المعتمدة في مرجعك.",title:"شرح المصطلح",ins:"عرّف المصطلح بهذا الترتيب: التعريف، المقابل بالإنجليزية والفرنسية، الأصل أو السياق النظري، مثال تطبيقي من السينما أو الفنون، ثم ملاحظة عن اختلاف الترجمات العربية إن وُجد."},
+ visual:{ph:"مثال: مشهد الصحراء الأول في فيلم Dune",lbl:"العمل أو المشهد أو الصورة",hint:"تحليل بصري لعمل أو مشهد أو صورة: التكوين والضوء واللون والدلالة.",note:"هذا التحليل اقتراحي ولا يرى الصور، فاكتب وصفاً للعمل أو اسمه.",title:"التحليل البصري",ins:"حلّل العمل أو المشهد بهذا الترتيب: وصف موجز، التكوين والإطار، الضوء واللون، الدلالات (التعيين والتضمين، الدال والمدلول عند الاقتضاء)، ثم خلاصة. نبّه إلى أن التحليل اقتراحي."},
+ plan:{ph:"مثال: تمثيل الهوية في التصوير الفوتوغرافي المعاصر",lbl:"موضوع بحثك",hint:"اقتراح إشكالية وأسئلة ومنهج وكلمات مفتاحية وأنواع المصادر.",note:"الخطة اقتراح أولي، يعدّلها الباحث مع مشرفه.",title:"خطة البحث",ins:"اقترح خطة بحث أولية: إشكالية محتملة، أسئلة فرعية، منهج مناسب، كلمات مفتاحية للبحث (بالعربية والإنجليزية)، وأنواع المصادر التي ينبغي البحث عنها."}
+};
+const DOMAINS={all:"",cinema:"السينما والدراسات السينمائية",photo:"التصوير الفوتوغرافي",arts:"الفنون البصرية والتشكيلية",design:"التصميم الغرافيكي"};
+const DOM_AR={cinema:"سينما",photo:"تصوير فوتوغرافي",arts:"فنون تشكيلية",design:"تصميم غرافيكي"};
+const DOM_EN={cinema:"film",photo:"photography",arts:"visual arts",design:"graphic design"};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== كشف المجال تلقائياً من نص السؤال ===== */
+const KEYWORDS={
+ cinema:["سينما","فيلم","أفلام","مخرج","إخراج","سيناريو","مشهد","لقطة","مونتاج","سينمائ","الموجة الجديدة","film","cinema","movie","director","screenplay","montage","mise-en-sc","cinéma","réalisateur","scénario"],
+ photo:["تصوير","صورة","فوتوغراف","مصور","عدسة","photograph","photo","lens","portrait","photographie"],
+ arts:["فنون","فن ","تشكيل","لوحة","رسم","نحت","منحوت","رسام","متحف","painting","sculpture","museum","art ","peinture","tableau"],
+ design:["تصميم","غرافيك","شعار","هوية بصرية","تايبوغراف","خط عربي","ملصق","design","graphic","logo","typography","branding","affiche"]
+};
+function detectDomain(q){
+ const t=' '+String(q||'').toLowerCase()+' ';
+ let best='all',bestScore=0;
+ for(const [k,list] of Object.entries(KEYWORDS)){
+  let sc=0; for(const w of list) if(t.includes(w)) sc++;
+  if(sc>bestScore){bestScore=sc;best=k;}
+ }
+ return best;
+}
+function getDomain(q){const v=$('domain').value;return v==='auto'?detectDomain(q):v;}
+function updateDetected(){
+ const el=$('detected');
+ if($('domain').value!=='auto'){el.textContent='';return;}
+ const q=$('query').value.trim();
+ if(!q){el.textContent=t('det_auto');return;}
+ const d=detectDomain(q);
+ el.textContent=d==='all'?t('det_none'):t('det_found')+t('d_'+d);
+}
+
+/* ===== اختيار عدة أنواع ===== */
+const modes=new Set(['refs']);
+const aiModes=()=>[...modes].filter(m=>m!=='refs');
+function refreshModes(last){
+ document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',modes.has(b.dataset.mode)));
+  const mk=last||[...modes][modes.size-1];
+ $('query').placeholder=mt(mk,'ph');
+ $('qlabel').textContent=modes.size>1?t('q_multi'):mt(mk,'lbl');
+ $('hint').textContent=modes.size>1?t('hint_multi'):mt(mk,'hint');
+ $('note').textContent=mt(mk,'note');
+ $('searchBtn').textContent=(modes.size===1&&modes.has('refs'))?t('btn_search'):t('btn_ask');
+}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{
+ const m=b.dataset.mode;
+ if(modes.has(m)){ if(modes.size>1) modes.delete(m); }
+ else modes.add(m);
+ refreshModes(m);
+}));
+
+/* ===== عرض نص بسيط منسّق ===== */
+function md(t){
+ const lines=String(t||'').split('\n'); let out='', list=null;
+ const close=()=>{if(list){out+=`</${list}>`;list=null;}};
+ const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+ for(const raw of lines){
+  const l=raw.trim();
+  if(!l){close();continue;}
+  let m;
+  if((m=l.match(/^#{1,2}\s+(.*)/))){close();out+=`<h3>${inline(m[1])}</h3>`;}
+  else if((m=l.match(/^#{3,}\s+(.*)/))){close();out+=`<h4>${inline(m[1])}</h4>`;}
+  else if((m=l.match(/^[-*•]\s+(.*)/))){if(list!=='ul'){close();out+='<ul>';list='ul';}out+=`<li>${inline(m[1])}</li>`;}
+  else if((m=l.match(/^\d+[.)]\s+(.*)/))){if(list!=='ol'){close();out+='<ol>';list='ol';}out+=`<li>${inline(m[1])}</li>`;}
+  else {close();out+=`<p>${inline(l)}</p>`;}
+ }
+ close(); return out;
+}
+
+/* ===== حالة الصفحة ===== */
+let history=[], lastQuery='', acadCtx='', lastMeta=null;
+const status={ai:'',refs:''};
+function updateCount(){$('count').textContent=[status.ai,status.refs].filter(Boolean).join(' • ')||t('notstarted');}
+
+/* ===== البحث الأكاديمي ===== */
+function abstractFromInverted(inv){
+ if(!inv) return '';
+ const words=[]; for(const [word,positions] of Object.entries(inv)){for(const p of positions) words[p]=word;}
+ return words.filter(Boolean).join(' ');
+}
+function authorsFromOpenAlex(a){return (a.authorships||[]).slice(0,6).map(x=>x.author?.display_name).filter(Boolean).join('، ');}
+function domainTerm(q){
+ const d=getDomain(q); if(d==='all') return '';
+ return /[\u0600-\u06FF]/.test(q)?DOM_AR[d]:DOM_EN[d];
+}
+async function fetchOpenAlex(q){
+ const params=new URLSearchParams({search:q,'per-page':'25'});
+ const r=await fetch(`https://api.openalex.org/works?${params}`);
+ if(!r.ok) throw new Error('OpenAlex HTTP '+r.status);
+ const j=await r.json();
+ return (j.results||[]).map(x=>({title:x.display_name,authors:authorsFromOpenAlex(x),year:x.publication_year,venue:x.primary_location?.source?.display_name||'غير محدد',doi:x.doi,url:x.primary_location?.landing_page_url||x.doi||x.id,abstract:abstractFromInverted(x.abstract_inverted_index),source:'OpenAlex',type:x.type,vol:x.biblio?.volume,iss:x.biblio?.issue,pages:[x.biblio?.first_page,x.biblio?.last_page].filter(Boolean).join('-')}));
+}
+async function fetchCrossref(q){
+ const params=new URLSearchParams({query:q,rows:'25',select:'title,author,published,container-title,DOI,URL,type,abstract,publisher,volume,issue,page'});
+ const r=await fetch(`https://api.crossref.org/works?${params}`);
+ if(!r.ok) throw new Error('Crossref HTTP '+r.status);
+ const j=await r.json();
+ return (j.message?.items||[]).map(x=>({title:x.title?.[0],authors:(x.author||[]).slice(0,6).map(a=>[a.given,a.family].filter(Boolean).join(' ')).join('، '),year:x.published?.['date-parts']?.[0]?.[0],venue:x['container-title']?.[0]||x.publisher||'غير محدد',doi:x.DOI?`https://doi.org/${x.DOI}`:null,url:x.URL,abstract:(x.abstract||'').replace(/<[^>]*>/g,' '),source:'Crossref',type:x.type,vol:x.volume,iss:x.issue,pages:x.page}));
+}
+
+/* ===== الذكاء الاصطناعي ===== */
+function buildSystem(){
+ const dom=DOMAINS[getDomain(lastQuery)];
+ const am=aiModes();
+ let s=BASE_SYS+WEB_SYS;
+ if(am.length===1) s+=' '+MODES[am[0]].ins;
+ else s+=' المطلوب عدة أشياء معاً، فقدّم الجواب في أقسام منفصلة لكل منها عنوانها: '+am.map(m=>`«${MODES[m].title}»: ${MODES[m].ins}`).join(' | ');
+ if(dom) s+=` ركّز على مجال: ${dom}.`;
+ return s+acadCtx;
+}
+async function callOnce(messages,system){
+  const r=await fetch(AI_ENDPOINT,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({messages,system,cid:CID(),code:UCODE()})
+  });
+  const j=await r.json().catch(()=>({}));
+  if(r.status===402&&typeof showPay==='function'){if(isDev())throw new Error(t('dev402'));LS.set('artio-n',FREE_TRIES);updTries();showPay();}
+  if(r.status===404) throw new Error(t('err404'));
+  if(!r.ok) throw new Error(j.error||('HTTP '+r.status));
+  return {text:j.text||'',src:j.src||[],stop:j.stop||'stop'};
+}
+/* يُكمل الجواب تلقائياً عند الانقطاع حتى يكتمل التفصيل */
+async function askAI(messages,system,maxParts,onPart){
+ let full='',srcAll=[];
+ for(let i=0;i<maxParts;i++){
+  const msgs=i===0?messages:[...messages,{role:'assistant',content:full.trimEnd()},{role:'user',content:t('cont')}];
+  const r=await callOnce(msgs,system);
+  full+=r.text; srcAll.push(...r.src);
+  onPart(full,srcAll);
+  if(!(r.stop==='max_tokens'||r.stop==='pause_turn')||!full.trim()) break;
+ }
+ if(!full.trim()) throw new Error(t('no_ans'));
+ const seen=new Set();
+ return {text:full,src:srcAll.filter(s=>{if(seen.has(s.url))return false;seen.add(s.url);return true;})};
+}
+function srcHtml(src){
+ const ok=(src||[]).filter(s=>/^https?:\/\//.test(s.url)).slice(0,12);
+ if(!ok.length) return '';
+ return `<div class="srcs"><b>${t('web_src')}</b><ol>${ok.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(webCite(s))}</a></li>`).join('')}</ol></div>`;
+}
+async function runAI(q,isFollow){
+ const apiMsgs=()=>history.map(({role,content})=>({role,content}));
+ if(!isFollow){history=[];lastQuery=q;acadCtx='';}
+ history.push({role:'user',content:q});
+ status.ai=t('st_collect'); updateCount();
+ renderAI(true,null);
+ try{
+  if(!isFollow) acadCtx=await academicContext(q);
+  const parts=((modes.has('info')||modes.has('film')||modes.has('crit'))&&!isFollow)?6:3;
+  const res=await askAI(apiMsgs(),buildSystem(),parts,(t,s)=>renderAI(true,{text:t,src:s}));
+  history.push({role:'assistant',content:res.text,src:res.src});
+  status.ai=t('st_ready'); renderAI(false);
+ }catch(e){
+  history.pop();
+  status.ai=t('st_fail');
+  $('aiOut').innerHTML=`<div class="empty">${t('ai_err')}<br><small>${esc(e.message)}</small></div>`;
+ }
+ updateCount();
+}
+function follow(){
+ const v=$('follow').value.trim(); if(!v) return;
+ runAI(v,true);
+}
+
+async function go(){
+ const q=$('query').value.trim();
+ if(!q){$('query').focus();$('count').textContent=t('q_first');return;}
+ const btn=$('searchBtn'); btn.disabled=true;
+ $('emptyMsg').style.display='none';
+ $('aiOut').innerHTML=''; $('refOut').innerHTML='';
+ status.ai='';status.refs='';
+ lastQuery=q;
+ lastMeta={modes:[...modes],domain:getDomain(q),files:(typeof ATT!=='undefined'&&(modes.has('visual')||modes.has('crit')))?ATT.map(a=>a.name):[]};
+ const tasks=[];
+ if(modes.has('refs')) tasks.push(searchRefs(q));
+ if(aiModes().length) tasks.push(runAI(q,false));
+ await Promise.all(tasks);
+ btn.disabled=false;
+}
+$('searchBtn').addEventListener('click',go);
+$('query').addEventListener('keydown',e=>{if(e.key==='Enter')go();});
+$('query').addEventListener('input',updateDetected);
+$('domain').addEventListener('change',updateDetected);
+refreshModes('refs');
+updateDetected();
+</script>
+<script>
+/* ===== ARTIO add-on v2: مصادر أسرع + مراجع + هوامش =====
+   الصقه في وسم <script> جديد قبل ، بعد السكربت الأصلي مباشرة. */
+
+/* --- أنماط إضافية --- */
+(function(){const s=document.createElement('style');s.textContent='';document.head.appendChild(s);})();
+
+/* --- أدوات السرعة: مهلة + ذاكرة مؤقتة --- */
+const CACHE=new Map();
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+async function jget(url,ms=6000){
+ if(CACHE.has(url)) return CACHE.get(url);
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+ try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();CACHE.set(url,j);return j;}
+ finally{clearTimeout(t);}
+}
+const isAr=s=>/[\u0600-\u06FF]/.test(s);
+const E=encodeURIComponent;
+
+/* --- مصادر جديدة (كلها مجانية وبدون مفتاح) --- */
+async function fetchGBooks(q){
+ const j=await jget(`https://www.googleapis.com/books/v1/volumes?q=${E(q)}&maxResults=8&printType=books`);
+ return (j.items||[]).map(x=>{const v=x.volumeInfo||{};return{title:v.title,authors:(v.authors||[]).join('، '),year:(v.publishedDate||'').slice(0,4),venue:v.publisher||'غير محدد',url:v.infoLink,abstract:v.description||'',source:'Google Books',type:'كتاب'};});
+}
+async function fetchOpenLib(q){
+ const j=await jget(`https://openlibrary.org/search.json?q=${E(q)}&limit=8&fields=title,author_name,first_publish_year,publisher,key`);
+ return (j.docs||[]).map(x=>({title:x.title,authors:(x.author_name||[]).slice(0,4).join('، '),year:x.first_publish_year,venue:(x.publisher||[])[0]||'غير محدد',url:'https://openlibrary.org'+x.key,abstract:'',source:'Open Library',type:'كتاب'}));
+}
+async function fetchHAL(q){
+ const j=await jget(`https://api.archives-ouvertes.fr/search/?q=${E(q)}&rows=8&wt=json&fq=${E('docType_s:(ART OR THESE OR HDR OR OUV OR COUV)')}&fl=title_s,authFullName_s,producedDateY_i,journalTitle_s,uri_s,abstract_s,doiId_s,docType_s`);
+ return (j.response?.docs||[]).map(x=>({title:(x.title_s||[])[0],authors:(x.authFullName_s||[]).slice(0,6).join('، '),year:x.producedDateY_i,venue:x.journalTitle_s||'HAL',doi:x.doiId_s?'https://doi.org/'+x.doiId_s:null,url:x.uri_s,abstract:(x.abstract_s||[])[0]||'',source:'HAL',type:x.docType_s}));
+}
+async function fetchDOAJ(q){
+ const j=await jget(`https://doaj.org/api/search/articles/${E(q)}?pageSize=8`);
+ return (j.results||[]).map(r=>{const b=r.bibjson||{};const d=(b.identifier||[]).find(i=>i.type==='doi');return{title:b.title,authors:(b.author||[]).slice(0,6).map(a=>a.name).join('، '),year:b.year,venue:b.journal?.title||'DOAJ',doi:d?'https://doi.org/'+d.id:null,url:(b.link||[])[0]?.url,abstract:b.abstract||'',source:'DOAJ',type:'مقال (وصول حر)'};});
+}
+
+async function fetchTheses(q){
+ const j=await jget(`https://api.openalex.org/works?search=${E(q)}&filter=type:dissertation&per-page=8`);
+ return (j.results||[]).map(x=>({title:x.display_name,authors:authorsFromOpenAlex(x),year:x.publication_year,venue:x.primary_location?.source?.display_name||'أطروحة جامعية',doi:x.doi,url:x.primary_location?.landing_page_url||x.doi||x.id,abstract:abstractFromInverted(x.abstract_inverted_index),source:'OpenAlex',type:'dissertation'}));
+}
+
+/* --- تنسيق المرجع (شبيه APA) --- */
+const _ok=v=>v&&!/غير محدد/.test(v);
+const THES={'أطروحة':'thes_phd','أطروحة تأهيل':'thes_hab','مذكرة':'thes_master'};
+/* تهميش جامعي: يُكتب كل جزء متوفر فقط، ولا يُختلق مكان النشر أو الطبعة أو الصفحة */
+const citeOf=x=>{
+ const a=x.authors?fa(x.authors):t('cite_unknown'),ti=x.title||'',v=_ok(x.venue)?fa(x.venue):'',y=x.year||t('cite_nodate'),ty=x.type||'';
+ const P=[];
+ if(/كتاب/.test(ty)&&!/فصل/.test(ty)){P.push(a,ti);if(v)P.push(v);P.push(y);}
+ else if(/فصل/.test(ty)){P.push(a,'«'+ti+'»');if(v)P.push(t('cite_in')+v);P.push(y);}
+ else if(THES[ty]){P.push(a,ti,t(THES[ty]));if(v&&x.venue!=='أطروحة جامعية')P.push(v);P.push(y);}
+ else{P.push(a,'«'+ti+'»');if(v)P.push(v);if(x.vol)P.push(t('cite_vol')+x.vol);if(x.iss)P.push(t('cite_iss')+x.iss);P.push(y);if(x.pages)P.push(t('cite_pp')+x.pages);}
+ return P.join(t('cite_sep'))+'.';
+};
+const citeFull=x=>citeOf(x)+(x.doi||x.url?' '+(x.doi||x.url):'');
+const citeLink=x=>{const l=x.doi||x.url;return l?`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(citeOf(x))}</a>`:esc(citeOf(x));};
+const webCite=s=>{let h='';try{h=new URL(s.url).hostname.replace(/^www\./,'');}catch(e){}const S=t('cite_sep');return `${s.title||h}${S}«${h}»${S}${s.url}${S}${t('cite_acc')}: ${new Date().toLocaleDateString(LOC[LANG])}`;};
+
+/* --- بطاقة المرجع برقم وهامش --- */
+function makeCard(item,i){
+ const n=i+1,c=citeFull(item);
+ const doi=item.doi?`<a href="${esc(item.doi)}" target="_blank" rel="noopener">${t('open_doi')}</a>`:'';
+ const url=item.url?`<a href="${esc(item.url)}" target="_blank" rel="noopener">${t('open_src')}</a>`:'';
+ const ab=item.abstract||'';
+ return `<article class="result" id="rf-${n}"><h3><span class="num">${n}</span>${esc(item.title||t('no_title'))}</h3>
+ <div class="meta"><span>${esc(fa(item.authors)||t('no_author'))}</span><span>${esc(item.year||t('no_year'))}</span><span>${esc(uv(item.venue||'غير محدد'))}</span></div>
+ ${ab?`<p class="abstract">${esc(ab.slice(0,900))}${ab.length>900?'…':''}<sup><a href="#rn-${n}">[${n}]</a></sup></p>`:'<p class="abstract muted">'+t('no_abs')+'</p>'}
+ <div class="tags"><span class="tag">${esc(item.source)}</span>${item.type?`<span class="tag ${/ثالثي/.test(item.type)?'tert':''}">${esc(tt(item.type))}</span>`:''}</div>
+ <div class="result-actions">${doi}${url}<a href="#" onclick="navigator.clipboard.writeText(this.dataset.c);this.textContent='${t('copied')}';return false" data-c="${esc(c)}">${t('copy_ref')}</a></div></article>`;
+}
+
+/* --- البحث الأكاديمي: متوازٍ، تدريجي العرض، مع هوامش --- */
+let refToken=0;
+async function searchRefs(q){
+ const tok=++refToken;
+ status.refs=t('refs_collecting');updateCount();
+ const full=[q,domainTerm(q)].filter(Boolean).join(' ');
+ $('refOut').innerHTML='<div class="empty">'+t('refs_col2')+'</div>';
+ const jobs=[['OpenAlex',()=>fetchOpenAlex(full)],[t('theses_job'),()=>fetchTheses(full)],['Crossref',()=>fetchCrossref(full)],['HAL',()=>fetchHAL(full)],['DOAJ',()=>fetchDOAJ(full)],['Google Books',()=>fetchGBooks(full)],['Open Library',()=>fetchOpenLib(q)]];
+ const res={},fail=[];let done=0;
+ const paint=()=>{
+  if(tok!==refToken) return;
+  const lists=Object.values(res),merged=[],n=Math.max(0,...lists.map(l=>l.length));
+  for(let i=0;i<n;i++) for(const l of lists) if(l[i]) merged.push(l[i]);
+  const seen=new Set();
+  const items=merged.filter(x=>{const k=(x.doi||x.title||'').toLowerCase();if(!x.title||seen.has(k))return false;seen.add(k);return true;});
+  lastItems=items;
+  status.refs=t('refs_status',items.length,Object.keys(res).length)+(done<jobs.length?t('refs_more'):'')+(fail.length&&done===jobs.length?t('refs_fail')+fail.join(t('cite_sep')):'');
+  $('refOut').innerHTML=`<h3 class="sub">${t('refs_h')}</h3>`+(items.length?items.map(makeCard).join('')+
+   `<div class="fns"><b>${t('fns')}</b><ol>${items.map((x,i)=>`<li value="${i+1}" id="rn-${i+1}">${citeLink(x)} <a href="#rf-${i+1}">↩</a></li>`).join('')}</ol></div>`
+   :(done===jobs.length?'<div class="empty">'+t('refs_none')+'</div>':'<div class="empty">'+t('refs_col3')+'</div>'));
+  updateCount();
+ };
+ await Promise.all(jobs.map(([name,fn])=>tmo(fn(),7000).then(v=>{res[name]=scholar(v);}).catch(()=>fail.push(name)).finally(()=>{done++;paint();})));
+}
+
+/* --- سياق المساعد: سجلات مرقّمة ليستشهد بها [n] --- */
+let ctxRecs=[];
+async function academicContext(q){
+ const full=[q,domainTerm(q)].filter(Boolean).join(' ');
+ const g=p=>tmo(p,5500).catch(()=>[]);
+ const [a,c,h,b,t]=(await Promise.all([g(fetchOpenAlex(full)),g(fetchCrossref(full)),g(fetchHAL(full)),g(fetchGBooks(full)),g(fetchTheses(full))])).map(scholar);
+ const seen=new Set();
+ ctxRecs=[...a.slice(0,4),...t.slice(0,2),...c.slice(0,4),...h.slice(0,3),...b.slice(0,3)].filter(x=>{const k=(x.doi||x.title||'').toLowerCase();if(!x.title||seen.has(k))return false;seen.add(k);return true;});
+ if(!ctxRecs.length) return '';
+ return "\n\nمصادر مرقّمة استرجعتها المنصة للتو. قاعدة التوثيق: بعد كل معلومة مأخوذة من أحد هذه المصادر ضع رقمه بين معقوفين مثل [3] مباشرة بعد الجملة. لا تستعمل رقماً غير موجود في القائمة، ولا تنسب لمصدر ما لا يقوله. المعلومة التي لا سند لها في القائمة اتركها بلا رقم وانسبها لمصادر الويب أو نبّه إلى أنها تحتاج تحققاً.\n"+
+  ctxRecs.map((x,i)=>`[${i+1}] ${x.title} | ${x.authors||'؟'} | ${x.year||'؟'} | ${x.venue||'؟'} | ${x.doi||x.url||''}${x.abstract?' | مقتطف: '+x.abstract.slice(0,350).replace(/\s+/g,' '):''}`).join('\n');
+}
+
+/* --- عرض النص مع إحالات [n] قابلة للنقر --- */
+function md(t){
+ const lines=String(t||'').split('\n');let out='',list=null;
+ const close=()=>{if(list){out+=`</${list}>`;list=null;}};
+ const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[(\d{1,2})\]/g,(m,n)=>(+n>=1&&+n<=ctxRecs.length)?`<sup><a href="#${FNP}fn-${n}">[${n}]</a></sup>`:m);
+ for(const raw of lines){
+  const l=raw.trim();if(!l){close();continue;}let m;
+  if((m=l.match(/^#{1,2}\s+(.*)/))){close();out+=`<h3>${inline(m[1])}</h3>`;}
+  else if((m=l.match(/^#{3,}\s+(.*)/))){close();out+=`<h4>${inline(m[1])}</h4>`;}
+  else if((m=l.match(/^[-*•]\s+(.*)/))){if(list!=='ul'){close();out+='<ul>';list='ul';}out+=`<li>${inline(m[1])}</li>`;}
+  else if((m=l.match(/^\d+[.)]\s+(.*)/))){if(list!=='ol'){close();out+='<ol>';list='ol';}out+=`<li>${inline(m[1])}</li>`;}
+  else{close();out+=`<p>${inline(l)}</p>`;}
+ }
+ close();return out;
+}
+function fnHtml(texts){
+ const used=new Set();
+ texts.forEach(t=>(String(t).match(/\[(\d{1,2})\]/g)||[]).forEach(m=>{const n=+m.slice(1,-1);if(n>=1&&n<=ctxRecs.length)used.add(n);}));
+ if(!used.size) return '';
+ return `<div class="fns"><b>${t('fns')}</b><ol>${[...used].sort((a,b)=>a-b).map(n=>{const x=ctxRecs[n-1];const l=x.doi||x.url;return `<li value="${n}" id="${FNP}fn-${n}">${citeLink(x)}</li>`;}).join('')}</ol></div>`;
+}
+function renderAI(pending,tmp){
+ let h=`<div class="ai"><span class="ai-badge">${t('badge')}</span>`;
+ const texts=[];
+ for(let i=0;i<history.length;i+=2){
+  h+=`<div class="turn-q">${esc(history[i].content)}</div>`;
+  if(history[i+1]){texts.push(history[i+1].content);h+=`<div class="answer">${md(history[i+1].content)}</div>${srcHtml(history[i+1].src)}`;}
+ }
+ if(tmp&&tmp.text){texts.push(tmp.text);h+=`<div class="answer">${md(tmp.text)}</div>`;}
+ h+=fnHtml(texts);
+ if(pending) h+=`<div class="thinking">${tmp&&tmp.text?t('thinking_cont'):t('thinking')}<span class="dots"></span></div>`;
+ else h+=`<div class="followup"><input id="follow" placeholder="${t('follow_ph')}" autocomplete="off"><button class="primary" id="followBtn">${t('send')}</button></div>
+  <div class="ai-actions"><button class="ghost" id="toRefs">${t('to_refs')}</button></div>
+  <div class="ai-warn">${t('ai_warn')}</div>`;
+ h+='</div>';$('aiOut').innerHTML=h;
+ if(!pending){
+  $('followBtn').addEventListener('click',follow);
+  $('follow').addEventListener('keydown',e=>{if(e.key==='Enter')follow();});
+  $('toRefs').addEventListener('click',()=>searchRefs(lastQuery));
+ }
+}
+
+
+/* ===== تنزيل النتائج بصيغة Word و PDF ===== */
+let lastItems=[];
+(function(){const s=document.createElement('style');s.textContent='';document.head.appendChild(s);})();
+function buildDoc(){
+ const q=lastQuery||$('query').value.trim();
+ const MN=new Proxy({},{get:(_,k)=>t('m_'+k)});
+ const meta=lastMeta||{modes:[...modes],domain:getDomain(q),files:[]};
+ let b=`<h1>${esc(q)}</h1><p class="m">ARTIO — ${new Date().toLocaleDateString(LOC[LANG])}</p>`;
+ b+=`<h2>${t('doc_meta_h')}</h2><ul><li><b>${t('doc_topic')}</b> ${esc(q)}</li><li><b>${t('doc_kind')}</b> ${meta.modes.map(m=>MN[m]).join(t('cite_sep'))}</li><li><b>${t('doc_field')}</b> ${esc(t('d_'+(meta.domain||'all')))}</li>${meta.files.length?`<li><b>${t('doc_files')}</b> ${meta.files.map(esc).join(t('cite_sep'))}</li>`:''}</ul>`;
+ const texts=[];
+ for(let i=0;i<history.length;i+=2){
+  b+=`<h2>${esc(history[i].content)}</h2>`;
+  if(history[i+1]){texts.push(history[i+1].content);b+=md(history[i+1].content)+srcHtml(history[i+1].src);}
+ }
+ b+=fnHtml(texts);
+ if(lastItems.length) b+=`<h2>${t('refs_h')}</h2><ol>${lastItems.map(x=>`<li>${citeLink(x)}</li>`).join('')}</ol>`;
+ const vo=$('verOut').innerHTML;if(vo) b+='<h2>'+t('doc_ver')+'</h2>'+vo;
+ if(!history.length&&!lastItems.length&&!vo) return null;
+ b+='<p class="m">'+t('doc_foot')+'</p>';
+ return b;
+}
+function wrapDoc(b,word){
+ const rtl=LANG==='ar';const css='body{font-family:Tahoma,Arial,sans-serif;direction:'+(rtl?'rtl':'ltr')+';text-align:'+(rtl?'right':'left')+';line-height:1.8;color:#111}h1{font-size:24pt}h2{font-size:15pt;margin-top:18pt;color:#7a5a12}h3,h4{font-size:13pt;color:#7a5a12}.m{color:#666;font-size:10pt}a{color:#1a4fa0}li{margin:3pt 0}@page{margin:2cm}';
+ return `<html lang="${LANG}" dir="${rtl?'rtl':'ltr'}" ${word?'xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"':''}><head><meta charset="utf-8"><title>ARTIO</title><style>${css}</style></head><body dir="${rtl?'rtl':'ltr'}">${b}</body></html>`;
+}
+function fname(){return 'ARTIO-'+(lastQuery||t('fname')).replace(/[\\/:*?"<>|\s]+/g,'-').slice(0,40);}
+function exportWord(){
+ const b=buildDoc(); if(!b){$('count').textContent=t('no_export');return;}
+ const blob=new Blob(['\ufeff'+wrapDoc(b,true)],{type:'application/msword'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname()+'.doc';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function exportPdf(){
+ const b=buildDoc(); if(!b){$('count').textContent=t('no_export');return;}
+ const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';
+ document.body.appendChild(f);
+ const d=f.contentDocument;d.open();d.write(wrapDoc(b,false));d.close();
+ d.title=fname();
+ setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000);},400);
+}
+$('exWord').addEventListener('click',exportWord);
+$('exPdf').addEventListener('click',exportPdf);
+
+/* ===== رفع صورة / فيديو / ملف في التحليل البصري ===== */
+const ATT=[];let autoQ=false;
+(function(){const s=document.createElement('style');s.textContent='';document.head.appendChild(s);})();
+
+MODES.visual.lbl='العمل أو المشهد أو الصورة (اختياري إن رفعت ملفاً)';
+MODES.visual.hint='تحليل بصري لعمل أو مشهد أو صورة: التكوين والضوء واللون والدلالة. ارفع صورة أو فيديو أو ملفاً ليحلله ARTIO فعلياً.';
+MODES.visual.note='يرى ARTIO الصور واللقطات المرفوعة. الفيديو تُؤخذ منه 6 لقطات بالتساوي (بلا صوت). التحليل اقتراحي.';
+
+const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=()=>rej(new Error(t('f_read')));r.readAsDataURL(f);});
+function toJpeg(src,w,h,max){
+ const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');
+ c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);
+ return c.toDataURL('image/jpeg',0.85);
+}
+const imgBlock=d=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:d.split(',')[1]}});
+function loadImg(f){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(t('f_img')));i.src=URL.createObjectURL(f);});}
+async function procImage(f){const i=await loadImg(f);const d=toJpeg(i,i.naturalWidth,i.naturalHeight,1600);return{thumb:d,blocks:[imgBlock(d)]};}
+async function procVideo(f){
+ const u=URL.createObjectURL(f),v=document.createElement('video');
+ v.muted=true;v.preload='auto';v.playsInline=true;v.src=u;
+ await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=()=>rej(new Error(t('f_vid')));});
+ const dur=isFinite(v.duration)&&v.duration>0?v.duration:0,N=dur?6:1,fr=[];
+ for(let k=0;k<N;k++){
+  const t=dur?Math.max(0.05,dur*(k+0.5)/N):0.05;
+  await tmo(new Promise(res=>{v.onseeked=res;v.currentTime=t;}),5000).catch(()=>{});
+  fr.push(toJpeg(v,v.videoWidth||640,v.videoHeight||360,1024));
+ }
+ URL.revokeObjectURL(u);
+ return{thumb:fr[0],blocks:[{type:'text',text:`الفيديو «${f.name}» (المدة ≈ ${Math.round(dur)} ثانية). هذه ${fr.length} لقطات مأخوذة منه بالتساوي وبالترتيب الزمني؛ الصوت غير متاح.`},...fr.map(imgBlock)]};
+}
+async function procPdf(f){
+ if(f.size>10*1048576) throw new Error(t('f_pdf'));
+ return{icon:'PDF',blocks:[{type:'document',source:{type:'base64',media_type:'application/pdf',data:await b64(f)}}]};
+}
+async function procText(f){
+ const t=(await f.text()).slice(0,60000);
+ return{icon:'TXT',blocks:[{type:'text',text:`محتوى الملف «${f.name}»:\n${t}`}]};
+}
+function renderAtt(){
+ $('attList').innerHTML=ATT.map((a,i)=>`<div class="att"><div class="th" ${a.thumb?`style="background-image:url(${a.thumb})"`:''}>${a.thumb?'':a.icon}</div><div class="nm" title="${esc(a.name)}">${a.video?t('att_video'):''}${esc(a.name)}</div><button data-i="${i}" title="${t('att_remove')}">×</button></div>`).join('');
+ $('attList').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ATT.splice(+b.dataset.i,1);renderAtt();}));
+}
+async function addFiles(list){
+ const msg=$('upMsg');msg.textContent='';
+ for(const f of list){
+  if(ATT.length>=5){msg.textContent=t('f_max');break;}
+  const n=f.name.toLowerCase();
+  try{
+   msg.textContent=t('f_prep',f.name);let r,video=false;
+   if(f.type.startsWith('image/')) r=await procImage(f);
+   else if(f.type.startsWith('video/')){if(f.size>150*1048576)throw new Error(t('f_vidbig'));r=await procVideo(f);video=true;}
+   else if(f.type==='application/pdf'||n.endsWith('.pdf')) r=await procPdf(f);
+   else if(f.type.startsWith('text/')||/\.(txt|md|csv)$/.test(n)) r=await procText(f);
+   else throw new Error(t('f_unsup'));
+   ATT.push({name:f.name,video,...r});msg.textContent='';
+  }catch(e){msg.textContent=t('warn')+e.message+' — '+f.name;}
+  renderAtt();
+ }
+}
+$('drop').addEventListener('click',()=>$('fileIn').click());
+$('fileIn').addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value='';});
+['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('over');}));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('over');}));
+$('drop').addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
+
+/* إظهار صندوق الرفع عند اختيار «تحليل بصري» */
+const _rm=refreshModes;
+refreshModes=function(last){_rm(last);$('uploadBox').style.display=(modes.has('visual')||modes.has('crit'))?'':'none';$('verRef').style.display=modes.has('refs')?'':'none';$('verClaim').style.display=modes.has('info')?'':'none';};
+refreshModes([...modes][modes.size-1]);
+
+/* السماح بالتحليل دون كتابة نص إذا رُفع ملف */
+function preAuto(){const q=$('query');if(!q.value.trim()&&ATT.length&&(modes.has('visual')||modes.has('crit'))){q.value=t('attached_q');autoQ=true;updateDetected();}}
+$('searchBtn').addEventListener('click',preAuto,true);
+$('query').addEventListener('keydown',e=>{if(e.key==='Enter')preAuto();},true);
+$('query').addEventListener('input',()=>{autoQ=false;});
+const _sr=searchRefs;
+searchRefs=function(q){if(autoQ){$('refOut').innerHTML='';status.refs='';updateCount();return Promise.resolve();}return _sr(q);};
+const _ac=academicContext;
+academicContext=async function(q){if(autoQ){ctxRecs=[];return '';}return _ac(q);};
+
+/* إرسال الملفات مع السؤال إلى المساعد */
+const _bs=buildSystem;
+buildSystem=function(){
+ let s=_bs();
+ if((modes.has('visual')||modes.has('crit'))&&ATT.length) s+=' أرفق المستخدم '+ATT.length+' ملف/ملفات (صور أو لقطات فيديو أو مستندات). انظر إليها فعلياً، وصف ما تراه أولاً ثم فسّره، ولا تنسب إليها ما لا يظهر فيها. إن كانت لقطات فيديو فنبّه إلى أن الصوت وحركة الكاميرا بين اللقطات غير متاحين. لا تحدّد هوية أشخاص من وجوههم، صفهم فقط. ما تراه في الملف لا ترقّمه بـ [n]؛ الترقيم للمصادر المقدَّمة فقط.';
+ return s;
+};
+async function callOnce(messages,system){
+  const r=await fetch(AI_ENDPOINT,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({messages,system,cid:CID(),code:UCODE()})
+  });
+  const j=await r.json().catch(()=>({}));
+  if(r.status===402&&typeof showPay==='function'){if(isDev())throw new Error(t('dev402'));LS.set('artio-n',FREE_TRIES);updTries();showPay();}
+  if(r.status===404) throw new Error(t('err404'));
+  if(!r.ok) throw new Error(j.error||('HTTP '+r.status));
+  return {text:j.text||'',src:j.src||[],stop:j.stop||'stop'};
+}
+
+/* ===== التحقق من مرجع ومن معلومة ===== */
+let FNP='';
+(function(){const s=document.createElement('style');s.textContent='';document.head.appendChild(s);})();
+
+/*VERIFY-PURE-START*/
+const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+const toks=s=>nrm(s).split(' ').filter(t=>t.length>=3||/^\d+$/.test(t));
+const words=s=>toks(s).filter(t=>!/^\d+$/.test(t));
+function matchScore(inp,x){
+ const it=new Set(toks(inp)),tt=toks(x.title||'').filter(t=>!/^\d+$/.test(t)||true);
+ if(!tt.length) return 0;
+ let s=tt.filter(t=>it.has(t)).length/tt.length;
+ const inW=words(inp);
+ if(inW.length>=3&&inW.length<=14){const ts=new Set(tt);s=Math.max(s,0.95*inW.filter(t=>ts.has(t)).length/inW.length);}
+ return s;
+}
+function matchNotes(inp,x){
+ const n=[];
+ const ys=[...String(inp).matchAll(/\b(1[5-9]\d\d|20\d\d)\b/g)].map(m=>m[1]);
+ if(ys.length&&x.year&&!ys.includes(String(x.year))) n.push(`سنة النشر في الفهرس ${x.year} وليست ${[...new Set(ys)].join(' أو ')}`);
+ const inN=nrm(inp);
+ const fam=(x.authors||'').split(/[،,]/).map(a=>nrm(a).split(' ').pop()).filter(f=>f.length>=3);
+ const extra=words(inp).length-words(x.title||'').length;
+ if(fam.length&&extra>=2&&!fam.some(f=>inN.includes(f))) n.push('اسم المؤلف المذكور لا يطابق مؤلفي السجل ('+(x.authors||'').split('،').slice(0,3).join('، ')+')');
+ return n;
+}
+/*VERIFY-PURE-END*/
+
+const crMap=x=>({title:x.title?.[0],authors:(x.author||[]).slice(0,6).map(a=>[a.given,a.family].filter(Boolean).join(' ')).join('، '),year:(x.issued||x.published||x['published-print']||x['published-online'])?.['date-parts']?.[0]?.[0],venue:x['container-title']?.[0]||x.publisher||'غير محدد',doi:x.DOI?'https://doi.org/'+x.DOI:null,url:x.URL,source:'Crossref',type:x.type,vol:x.volume,iss:x.issue,pages:x.page});
+async function crSearch(q){
+ const j=await jget(`https://api.crossref.org/works?query.bibliographic=${E(q)}&rows=5&select=title,author,issued,published,container-title,DOI,URL,type,publisher,volume,issue,page`);
+ return (j.message?.items||[]).map(crMap);
+}
+function showVer(html){$('emptyMsg').style.display='none';$('verOut').innerHTML=html;updateCount();}
+const vCard=c=>{const x=c.item,l=x.doi||x.url;return `<article class="result"><h3>${esc(x.title)}</h3><div class="meta"><span>${esc(fa(x.authors)||t('n_na'))}</span><span>${esc(x.year||'؟')}</span><span>${esc(x.venue||'')}</span><span>${t('score')}${Math.round(c.score*100)}%</span></div>${c.notes.length?`<ul class="vn">${c.notes.map(n=>`<li>${esc(trNote(n))}</li>`).join('')}</ul>`:''}<div class="tags"><span class="tag">${esc(x.source)}</span></div>${l?`<div class="result-actions"><a href="${esc(l)}" target="_blank" rel="noopener">${t('open_source')}</a></div>`:''}</article>`;};
+
+async function verifyRef(inp){
+ inp=inp.trim().slice(0,500);
+ const m=inp.match(/10\.\d{4,9}\/[^\s"<>]+/);
+ const doi=m?m[0].replace(/[.,;)\]]+$/,''):null;
+ const rest=doi?inp.replace(m[0],' '):inp;
+ const hasText=words(rest).length>=3;
+ const cands=[];let doiItem=null;
+ if(doi){
+  const path=doi.split('/').map(encodeURIComponent).join('/');
+  try{doiItem=crMap((await jget('https://api.crossref.org/works/'+path)).message);}
+  catch(e){try{const a=(await jget('https://api.datacite.org/dois/'+path)).data.attributes;doiItem={title:a.titles?.[0]?.title,authors:(a.creators||[]).slice(0,6).map(c=>c.name).join('، '),year:a.publicationYear,venue:a.publisher||'DataCite',doi:'https://doi.org/'+doi,url:a.url,source:'DataCite'};}catch(e2){}}
+  if(doiItem) cands.push({item:doiItem,score:hasText?matchScore(rest,doiItem):1,notes:hasText?matchNotes(rest,doiItem):[],byDoi:true});
+ }
+ if(!doiItem&&(!doi||hasText)){
+  const q=rest.replace(/\s+/g,' ').trim();
+  const g=p=>tmo(p,7000).catch(()=>[]);
+  const [a,b,c,d]=await Promise.all([g(crSearch(q)),g(fetchOpenAlex(q)),g(fetchGBooks(q)),g(fetchHAL(q))]);
+  const seen=new Set();
+  [...a,...b.slice(0,8),...c.slice(0,6),...d.slice(0,6)].forEach(x=>{if(!x.title)return;const k=nrm(x.title);if(seen.has(k))return;seen.add(k);cands.push({item:x,score:matchScore(q,x),notes:matchNotes(q,x)});});
+ }
+ cands.sort((x,y)=>y.score-x.score);
+ const top=cands.filter(c=>c.score>=0.35||c.byDoi).slice(0,4),best=top[0];
+ let v,exp;
+ if(best&&best.byDoi&&hasText&&best.score<0.5){best.notes.push('العنوان المذكور لا يطابق عنوان السجل المرتبط بهذا الـ DOI');v='part';exp=t('v_doi_diff');}
+  else if(best&&best.score>=0.8&&!best.notes.length){v='ok';exp=(best.byDoi&&!hasText)?t('v_ok_doi'):t('v_ok');}
+  else if(best&&(best.score>=0.5||best.notes.length&&best.score>=0.8)){v='part';exp=best.score>=0.8?t('v_part1'):t('v_part2');}
+  else{v='bad';exp=(doi&&!hasText)?t('v_bad_doi'):t('v_bad');}
+  const lab=t('lab_'+v);
+ showVer(`<div class="ai" style="margin-bottom:14px"><span class="ai-badge">${t('vb_ref')}</span><div class="turn-q">${esc(inp)}</div><span class="verd v-${v}">${lab}</span><p class="answer">${esc(exp)}</p>${top.length?`<div class="turn-q" style="font-size:13px">${v==='bad'?t('closest'):t('matching')}</div><div class="results" style="margin:0">${top.map(vCard).join('')}</div>`:''}<div class="ai-warn">${t('vr_warn')}</div></div>`);
+}
+
+async function rawCall(messages,system){
+  return callOnce(messages,system);
+}
+async function verifyClaim(claim){
+ claim=claim.trim().slice(0,600);
+ showVer('<div class="empty">'+t('vc_checking')+'<span class="dots"></span></div>');
+ const saved=ctxRecs;
+ try{
+  const ctx=await academicContext(claim);const recs=ctxRecs;
+  const sys=BASE_SYS+WEB_SYS+' مهمتك الآن التحقق من صحة معلومة يقدّمها المستخدم، ولا تفترض صحتها. ابحث عن أدلة مؤيدة وأدلة معارضة. ابدأ جوابك بسطر واحد فقط بهذا الشكل حرفياً: «الحكم: صحيحة» أو «الحكم: صحيحة جزئياً» أو «الحكم: غير صحيحة» أو «الحكم: لا يمكن التأكد». ثم بعناوين: «ملخص التقييم» (جملتان أو ثلاث)، «الأدلة المؤيدة»، «الأدلة المعارضة أو التحفظات»، «التصحيح المقترح» (إن كانت خاطئة أو جزئية)، «ما يلزم التحقق منه». لا تختلق مصدراً، وإن لم تجد سنداً كافياً فاحكم بـ«لا يمكن التأكد». كن مختصراً ودقيقاً.'+SRC_RULE+VERIFY_DIR[LANG]+ctx;
+  const m0=[{role:'user',content:'المعلومة المطلوب التحقق منها: '+claim}];
+  let text='',src=[];
+  for(let i=0;i<3;i++){
+   const mm=i?[...m0,{role:'assistant',content:text.trimEnd()},{role:'user',content:t('cont')}]:m0;
+   const r=await rawCall(mm,sys);text+=r.text;src.push(...r.src);
+   if(!(r.stop==='max_tokens'||r.stop==='pause_turn')||!text.trim())break;
+  }
+  if(!text.trim()) throw new Error(t('no_ans'));
+  const vm=text.match(/الحكم\s*[:：]\s*([^\n]+)/);const vt=vm?vm[1].trim():'لا يمكن التأكد';
+  const cls=/غير\s*صحيح/.test(vt)?'bad':/جزئي/.test(vt)?'part':/لا\s*يمكن/.test(vt)?'unk':/صحيح/.test(vt)?'ok':'unk';
+  const vdisp=LANG==='ar'?vt:t('vd_'+cls);const rest=text.replace(/^[\s\S]*?الحكم\s*[:：][^\n]*\n?/,'');
+  const seen=new Set(),srcs=src.filter(s=>{if(seen.has(s.url))return false;seen.add(s.url);return true;});
+  ctxRecs=recs;FNP='v-';
+  const body=md(rest),fns=fnHtml([rest]);
+  FNP='';ctxRecs=saved;
+  showVer(`<div class="ai" style="margin-bottom:14px"><span class="ai-badge">${t('vc_badge')}</span><div class="turn-q">${esc(claim)}</div><span class="verd v-${cls}">${t('verdict')}${esc(vdisp)}</span><div class="answer">${body}</div>${fns}${srcHtml(srcs)}<div class="ai-warn">${t('vc_warn')}</div></div>`);
+ }catch(e){
+  FNP='';ctxRecs=saved;
+  showVer(`<div class="empty">${t('vc_fail')}<br><small>${esc(e.message)}</small></div>`);
+ }
+}
+function bindVerify(btn,inp,fn){
+ const run=async()=>{const v=$(inp).value.trim();if(!v){$(inp).focus();return;}const b=$(btn);b.disabled=true;try{await fn(v);}finally{b.disabled=false;}};
+ $(btn).addEventListener('click',run);
+ $(inp).addEventListener('keydown',e=>{if(e.key==='Enter')run();});
+}
+bindVerify('vrBtn','vrIn',v=>{showVer('<div class="empty">'+t('vr_checking')+'<span class="dots"></span></div>');return verifyRef(v).catch(e=>showVer(`<div class="empty">${t('vr_fail')}<br><small>${esc(e.message)}</small></div>`));});
+bindVerify('vcBtn','vcIn',v=>gateAI()?verifyClaim(v):Promise.resolve());
+
+/* ===== الإضافات اختيارية: مطويّة افتراضياً ===== */
+(function(){const s=document.createElement('style');s.textContent='';document.head.appendChild(s);})();
+const _ra=renderAtt;
+renderAtt=function(){_ra();$('upCount').textContent=ATT.length?t('att_n',ATT.length):'';if(ATT.length)$('uploadBox').open=true;};
+
+/* ===== المصادر: كتب وأطروحات ومقالات علمية فقط ===== */
+const BLOCKED=['wikipedia.org','wikimedia.org','wikiwand.com','wikidata.org','wikihow.com','fandom.com','quora.com','reddit.com','facebook.com','twitter.com','x.com','instagram.com','tiktok.com','pinterest.com','youtube.com','blogspot.com','wordpress.com','tumblr.com','answers.com'];
+const SRC_RULE=' قاعدة المصادر الصارمة: لا تعتمد في أي معلومة إلا على أعمال مكتوبة أكاديمية: كتب، أو أطروحات ورسائل جامعية، أو مقالات علمية. لا تستعمل ولا تستشهد بويكيبيديا ولا المدونات ولا المنتديات ولا المواقع العامة أو الإخبارية أو الموسوعات المفتوحة. استعمل بحث الويب للوصول إلى مقالات علمية وكتب وأطروحات (مجلات محكّمة، ناشرون أكاديميون، مستودعات جامعية). إن لم تجد سنداً أكاديمياً لمعلومة فقل صراحة إنك لم تجد سنداً أكاديمياً، ولا تذكرها كحقيقة.';
+const TYPE_AR={'article':'مقال علمي','journal-article':'مقال علمي','book':'كتاب','monograph':'كتاب','edited-book':'كتاب','reference-book':'كتاب','book-chapter':'فصل من كتاب','book-section':'فصل من كتاب','book-part':'فصل من كتاب','chapter':'فصل من كتاب','dissertation':'أطروحة','thesis':'أطروحة','review':'مراجعة علمية'};
+const HAL_AR={ART:'مقال علمي',OUV:'كتاب',DOUV:'كتاب',COUV:'فصل من كتاب',THESE:'أطروحة',HDR:'أطروحة تأهيل',MEM:'مذكرة'};
+function scholar(list){
+ return (list||[]).map(x=>{const t=x.type||'';let ar=TYPE_AR[t]||HAL_AR[t];if(!ar&&/^(كتاب|مقال)/.test(t))ar=t;return ar?{...x,type:ar}:null;}).filter(Boolean);
+}
+const _bs2=buildSystem;
+buildSystem=function(){return _bs2()+SRC_RULE+LANGDIR[LANG];};
+const _sh=srcHtml;
+srcHtml=function(src){return _sh((src||[]).filter(s=>{try{const hn=new URL(s.url).hostname;return !BLOCKED.some(d=>hn===d||hn.endsWith('.'+d));}catch(e){return false;}}));};
+</script>
+<script>
+/* ===== ألوان الخلفية: يُحفظ اختيار الزائر في متصفحه ===== */
+(function(){
+ const R=document.documentElement,B=[...document.querySelectorAll('#themes button')];
+ const mark=t=>{R.setAttribute('data-theme',t);B.forEach(b=>b.classList.toggle('on',b.dataset.t===t));};
+ let saved=null;try{saved=localStorage.getItem('artio-theme');}catch(e){}
+ if(saved&&B.some(b=>b.dataset.t===saved)) mark(saved);
+ else B.forEach(b=>b.classList.toggle('on',b.dataset.t===(matchMedia('(prefers-color-scheme:dark)').matches?'night':'paper')));
+ B.forEach(b=>b.addEventListener('click',()=>{mark(b.dataset.t);try{localStorage.setItem('artio-theme',b.dataset.t);}catch(e){}}));
+})();
+</script>
+<script>
+/* ===== خانات الأفلام + المحاولات المجانية + الدفع ببريدي موب ===== */
+const FREE_TRIES=10;
+/* املأ بيانات حسابك قبل النشر (تظهر للمستخدم في لوحة الدفع) */
+const PAY={price:'',rip:'',holder:'',contact:''};
+const FILM_RULE=' قاعدة المصادر لهذا الطلب: يمكنك الاعتماد على مصادر موثوقة متخصصة في السينما والفنون: قواعد بيانات الأفلام الرسمية، المهرجانات والأكاديميات، مجلات ومواقع نقد وتصوير مهنية، موسوعة بريتانيكا، وكتب ومقالات أكاديمية. لا تستعمل ويكيبيديا ولا المنتديات ولا المدونات الشخصية. ما لم تجد له سنداً فقل ذلك صراحة ولا تختلقه.';
+let critKind='تحليل';
+const CRIT_TAH='حلّل الفيلم تحليلاً. حدّد الفيلم أولاً (إن التبس بين أفلام فاسأل عن السنة أو المخرج، وإن لم تتعرف عليه فقل ذلك ولا تختلق)، ثم قدّم: ملخصاً موجزاً دون كشف النهاية، التحليل السردي (البناء الدرامي والشخصيات والزمن)، التحليل البصري والسمعي (التكوين، الإضاءة، اللون، المونتاج، الصوت والموسيقى)، التحليل الدلالي (الرموز، التعيين والتضمين)، السياق التاريخي والمدرسة السينمائية، ثم خلاصة. نبّه قبل أي كشف للنهاية. لا تنسب رأياً أو اقتباساً لناقد إلا إن كنت واثقاً منه ومن مصدره.';
+const CRIT_NQD='اكتب نقداً للفيلم. حدّد الفيلم أولاً (إن التبس فاسأل عن السنة أو المخرج، وإن لم تتعرف عليه فقل ذلك ولا تختلق)، ثم قدّم: حكماً نقدياً مجملاً في جملتين، نقاط القوة بالحجة من الفيلم نفسه، نقاط الضعف بالحجة، تقييماً لعناصره (السيناريو، الإخراج، التمثيل، التصوير، المونتاج، الموسيقى)، مقارنة بأعمال المخرج أو النوع السينمائي إن أفادت، استقبال النقاد والجمهور إن ثبت، ثم خلاصة ولمن يناسبه الفيلم. بيّن أن النقد اجتهاد قابل للنقاش، ولا تنسب اقتباساً لناقد إلا إن كنت واثقاً منه ومن مصدره.';
+Object.assign(MODES,{
+ film:{ph:'مثال: معركة الجزائر، أو Casablanca',lbl:'اسم الفيلم',hint:'اكتب اسم الفيلم فتظهر كل معلوماته: الإنتاج والطاقم والقصة والجوائز والاستقبال.',note:'إن وُجد أكثر من فيلم بالاسم نفسه فاذكر السنة أو المخرج. المعلومات من مصادر الويب، فتحقق منها.',title:'معلومات الفيلم',ins:'كتب المستخدم اسم فيلم. حدّد الفيلم أولاً؛ إن التبس بين أفلام فاذكر الاحتمالات واطلب السنة أو المخرج، وإن لم تتعرف عليه فقل ذلك ولا تختلق. ثم قدّم بطاقة كاملة بهذا الترتيب: البيانات الأساسية (العنوان الأصلي والعربي، السنة، البلد، اللغة، المدة، النوع)، فريق العمل (إخراج، سيناريو، إنتاج، تصوير، مونتاج، موسيقى)، الممثلون الرئيسيون، ملخص القصة دون كشف النهاية (ونبّه قبل أي حرق)، الإنتاج والميزانية والإيرادات إن ثبتت، المهرجانات والجوائز، الاستقبال النقدي والجماهيري، الأثر والإرث. اذكر الأسماء والأرقام والتواريخ فقط إن كنت واثقاً منها.'},
+ crit:{ph:'مثال: معركة الجزائر',lbl:'اسم الفيلم',hint:'اختر «تحليل» أو «نقد» ثم اكتب اسم الفيلم.',note:'التحليل والنقد اجتهاد قابل للنقاش، وتُذكر المصادر إن وُجدت.',get title(){return critKind==='نقد'?'نقد الفيلم':'تحليل الفيلم';},get ins(){return critKind==='نقد'?CRIT_NQD:CRIT_TAH;}}
+});
+Object.assign(MODES.visual,{ph:'مثال: غرنيكا لبيكاسو، أو ارفع صورة اللوحة',lbl:'اسم اللوحة (اختياري إن رفعت صورتها)',hint:'تحليل لوحة: الوصف والتكوين واللون والضوء والدلالة والسياق الفني. يمكنك رفع صورة اللوحة.',note:'يرى ARTIO صورة اللوحة إن رفعتها. التحليل اقتراحي، وتُراجَع بيانات اللوحة (الفنان والسنة والمتحف) في مصدر موثوق.',title:'تحليل اللوحة',ins:'حلّل اللوحة بهذا الترتيب: تعريف بها (الفنان، السنة، المدرسة الفنية، التقنية والمقاس إن عُرفت)، الوصف الموجز، التحليل التشكيلي (التكوين، الخط، اللون، الضوء، الفضاء والمنظور، الملمس وضربات الفرشاة)، التحليل الدلالي (التعيين والتضمين والرموز)، السياق التاريخي والمدرسة الفنية، الأهمية والأثر، ثم خلاصة. إن رُفعت صورة فصف ما تراه فعلاً أولاً. لا تذكر سنة أو مقاساً أو متحفاً أو مالكاً إلا إن كنت واثقاً، ونبّه إلى أن التحليل اقتراحي.'});
+document.querySelectorAll('#critKind .kb').forEach(b=>b.addEventListener('click',()=>{critKind=b.dataset.k;document.querySelectorAll('#critKind .kb').forEach(x=>x.classList.toggle('on',x===b));}));
+const _rm3=refreshModes;
+refreshModes=function(l){_rm3(l);$('critKind').style.display=modes.has('crit')?'':'none';};
+const _bs4=buildSystem;
+buildSystem=function(){let s=_bs4();if(['film','crit','visual'].some(m=>modes.has(m)))s=s.split(SRC_RULE).join(FILM_RULE);return s;};
+
+const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+function CID(){let c=LS.get('artio-cid');if(!c){c=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();LS.set('artio-cid',c);}return c;}
+const UCODE=()=>LS.get('artio-code')||'';
+const usedN=()=>+(LS.get('artio-n')||0);
+/* ===== وضع المطوّر =====
+   يعمل تلقائياً عند التشغيل محلياً (localhost أو ملف مباشر): محاولات غير محدودة بلا عدّاد ولا لوحة دفع.
+   لإيقافه محلياً افتح الصفحة بـ ?dev=0 ولإعادته ?dev=1.
+   على الموقع المنشور لا يمكن تفعيله من الرابط؛ استعمل رمز تفعيل صالحاً: ?code=رمزك */
+const IS_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==='file:';
+(function(){try{const p=new URLSearchParams(location.search);if(IS_LOCAL&&p.has('dev'))LS.set('artio-dev',p.get('dev')==='0'?'0':'1');}catch(e){}})();
+const isDev=()=>IS_LOCAL&&LS.get('artio-dev')!=='0';
+function updTries(){const el=$('tries');if(!el)return;el.textContent=isDev()?t('tries_dev'):UCODE()?t('tries_full'):t('tries_left',Math.max(0,FREE_TRIES-usedN()),FREE_TRIES);}
+function showPay(){
+ if(isDev())return;
+ $('payOut').innerHTML=`<section class="pay"><h3>${t('pay_h')}</h3><p>${t('pay_p',FREE_TRIES)}</p><ol><li>${t('pay_1')}</li><li>${t('pay_2',PAY.price?esc(PAY.price):t('pay_amt'),PAY.rip?esc(PAY.rip):'—',PAY.holder?esc(PAY.holder):'')}</li><li>${t('pay_3',PAY.contact?esc(PAY.contact):'')}</li><li>${t('pay_4')}</li></ol><div class="code"><input id="payCode" placeholder="${t('pay_code_ph')}" autocomplete="off"><button class="primary" id="payBtn">${t('pay_btn')}</button></div><div class="pay-msg" id="payMsg"></div></section>`;
+ $('payBtn').addEventListener('click',activate);
+ $('payCode').addEventListener('keydown',e=>{if(e.key==='Enter')activate();});
+}
+async function checkCode(c){
+ const r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({check:true,code:c})});
+ const j=await r.json().catch(()=>({}));
+ return !!j.ok;
+}
+async function activate(){
+ const c=$('payCode').value.trim();if(!c)return;$('payMsg').textContent=t('pay_checking');
+ try{
+  if(await checkCode(c)){LS.set('artio-code',c);$('payOut').innerHTML='';updTries();$('count').textContent=t('pay_done');}
+  else $('payMsg').textContent=t('pay_bad');
+ }catch(e){$('payMsg').textContent=t('pay_net');}
+}
+/* تفعيل برمز من الرابط: ?code=... (يتحقق منه الخادم) */
+(async function(){try{const c=new URLSearchParams(location.search).get('code');if(c&&await checkCode(c)){LS.set('artio-code',c);updTries();}}catch(e){}})();
+/* كل سؤال للمساعد (أو متابعة أو تحقق) يُحسب محاولة؛ البحث عن المراجع مجاني */
+function gateAI(){
+ if(isDev()||UCODE()) return true;
+ if(usedN()>=FREE_TRIES){showPay();return false;}
+ LS.set('artio-n',usedN()+1);updTries();
+ if(usedN()>=FREE_TRIES) showPay();
+ return true;
+}
+const _ru=runAI;
+runAI=function(q,f){return gateAI()?_ru(q,f):Promise.resolve();};
+updTries();
+if(!isDev()&&!UCODE()&&usedN()>=FREE_TRIES) showPay();
+initLang();
+</script>
+</body>
+</html>
